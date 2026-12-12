@@ -93,6 +93,44 @@ def test_ambiguous_request_pauses_and_resumes(monkeypatch):
     assert resumed["brief"]["demand"]["relevant"] == 55
 
 
+def test_major_metro_scope_keeps_the_broad_location(monkeypatch):
+    _patch_no_llm(monkeypatch)
+    fake = FakeTool(
+        make_postings(
+            5,
+            title="Backend Engineer",
+            location="Singapore, Singapore",
+            currency="SGD",
+            base_salary=90_000,
+            description="Python AWS Docker APIs and distributed systems.",
+        )
+    )
+    monkeypatch.setattr("app.nodes.search.search_jobs", fake)
+
+    graph = build_graph()
+    first = graph.invoke(
+        make_initial_state({"role": "Backend Engineer", "location": "Singapore"}),
+        _config("scope-major-metro"),
+    )
+
+    assert "__interrupt__" in first
+    payload = first["__interrupt__"][0].value
+    assert {q["field"] for q in payload["questions"]} == {"location_scope"}
+
+    resumed = graph.invoke(
+        Command(resume={"location_scope": "Major metro"}),
+        _config("scope-major-metro"),
+    )
+
+    # "Major metro" is a scope answer, not a place called "Major". The search
+    # must stay on Singapore and record the assumption instead of moving it.
+    assert resumed["brief"]["location"] == "Singapore"
+    assert any("Major metro" in a for a in resumed["brief"]["run_notes"]["assumptions"])
+    assert fake.calls, "the search tool should have been called"
+    assert all(call.get("location") == "Singapore" for call in fake.calls)
+    assert resumed["brief"]["demand"]["relevant"] > 0
+
+
 def test_retry_cap_is_two_then_continues(monkeypatch):
     _patch_no_llm(monkeypatch)
     fake = FakeTool(make_postings(5))

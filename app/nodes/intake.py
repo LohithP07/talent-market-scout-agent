@@ -259,19 +259,22 @@ def clarify(state: dict) -> dict:
             request.location = re.sub(r"\s*metro$", "", answer, flags=re.I).strip()
         elif field == "location_scope":
             low = answer.lower().strip()
-            if low.endswith("metro"):
+            # Generic scope answers ("Major metro") are not place names. Check
+            # them before the "<city> metro" branch, or "Major metro" becomes
+            # the city "Major" and the search leaves the market.
+            if low in {"major metro", "specific city", "other"}:
+                assumptions.append(
+                    f"Location scope answer '{answer}' was not a specific place; searched {request.location}."
+                )
+            elif low == "statewide":
+                assumptions.append(f"Searched {request.location} statewide.")
+            elif low.endswith("metro"):
                 city = re.sub(r"\s*metro$", "", answer, flags=re.I).strip()
                 city = re.split(r"[–-]", city)[0].strip()
                 if is_broad_location(request.location) and request.location:
                     request.location = f"{city}, {request.location}"
                 else:
                     request.location = city
-            elif low == "statewide":
-                assumptions.append(f"Searched {request.location} statewide.")
-            elif low in {"major metro", "specific city", "other"}:
-                assumptions.append(
-                    f"Location scope answer '{answer}' was not a specific place; searched {request.location}."
-                )
         elif field == "country":
             resolved = resolve_country(answer, answer)
             if resolved:
