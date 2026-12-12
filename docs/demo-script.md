@@ -29,15 +29,15 @@ In Streamlit, enter `Engineer` and `Texas`, then **Run agent**.
 - Choose **Software engineer** and **Austin metro**, then **Resume run**.
 - While it runs, narrate the route: `plan_search` → bounded `search_jobs` loop → `evaluate_results`
   → `Send` batches → `merge_analysis` → `write_brief`.
-- When the brief appears: **55 relevant postings**, **$165k** median from 17 disclosed salaries,
-  and the caveat that only 36% of postings name Austin, so demand is an upper bound.
+- When the brief appears: **77 relevant postings**, **$165k** median from 25 disclosed salaries,
+  and the caveat that only 43% of postings name Austin, so demand is an upper bound.
 
 ## 1:50–2:25 — Clear sample and evidence
 
 Open `samples/clear_data_analyst_london/brief.md`.
 
-- 57 relevant postings from 47 employers; £52k median, middle 50% £44k–£85k, n=25, 44% disclosure.
-- Power BI, SQL and Excel lead the skills; skill-evidence coverage is 28%, so the brief says so.
+- 69 relevant postings from 57 employers; £78k median, middle 50% £48k–£106k, n=34, 49% disclosure.
+- SQL, Power BI and Excel lead the skills; skill-evidence coverage is 33%, so the brief says so.
 - Open `brief.json` and one insight, then match its evidence count to postings in `postings.json`.
 - Confidence tags are computed in Python, never generated; the narrative is checked against a
   whitelist of computed numbers.

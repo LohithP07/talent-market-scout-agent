@@ -5,7 +5,7 @@ from langchain_core.messages import AIMessage
 from app.analysis.stats import build_stats, compute_all
 from app.graph import build_graph
 from app.llm import LLMOutputError
-from app.nodes.analysis import _polish_analysis
+from app.nodes.analysis import _append_caveats, _polish_analysis, _sentence_count
 from app.nodes.search import plan_search
 from app.schemas import BriefNarrative, SearchPlan
 from app.state import make_initial_state
@@ -65,6 +65,13 @@ def test_plan_cannot_widen_clarified_location(monkeypatch):
     result = plan_search(state)
 
     assert result["plan"]["location_query"] == "Austin, Texas"
+
+
+def test_caveats_do_not_add_a_fourth_summary_sentence():
+    summary = "Demand is competitive. Pay is directional. Lead with SQL."
+    result = _append_caveats(summary, ["skill shares cover 30% of postings"])
+    assert _sentence_count(result) == 3
+    assert result.startswith(summary[:-1])
 
 
 class _FakeSettings:

@@ -1,93 +1,94 @@
 # Talent Market Brief — Data Analyst in London
 
-*As of 2026-12-12 07:34:35 UTC · Source: Adzuna · GB*
+*As of 2026-12-12 08:01:42 UTC · Source: Adzuna · GB*
 
 ## Summary
 
-Demand for Data Analyst (Power BI/SQL) is competitive: 57 relevant postings from 47 employers, with a median age of 2.9 days. Disclosed pay has a median of £52k (IQR £44k – £85k) from 25 postings; only 44% of ads disclose pay, so treat the band as directional. The most requested skills are Power BI, SQL and Excel; lead the job description with them. Caveat: skill shares cover the 28% of postings with usable evidence.
+Demand for Data Analyst (SQL/Power BI) is competitive: 69 relevant postings from 57 employers, with a median age of 3.5 days. Disclosed pay has a median of £78k (IQR £48k – £106k) from 34 postings; only 49% of ads disclose pay, so treat the band as directional. The most requested skills are SQL, Power BI and Excel; lead the job description with them; caveat: skill shares cover the 33% of postings with usable evidence.
 
 ## Market snapshot
 
 | Metric | Value |
 |---|---:|
 | Ads reported for the primary query | 380 |
-| Postings fetched | 281 |
-| Relevant postings analysed | 57 |
-| Duplicates removed | 106 |
-| Distinct employers | 47 |
-| Median posting age | 2.9 days |
-| Posted in last 14 days | 81% |
-| Remote-friendly | 11% |
-| Location match | 84% |
+| Postings fetched | 347 |
+| Relevant postings analysed | 69 |
+| Duplicates removed | 124 |
+| Distinct employers | 57 |
+| Median posting age | 3.5 days |
+| Posted in last 14 days | 80% |
+| Remote-friendly | 7% |
+| Location match | 86% |
 
-**Top employers/recruiters:** Adecco (3), WPP Media (3), Bloomberg (2), Undisclosed employer (2), Hays Technology (2)
+**Top employers/recruiters:** Data Idols (4), Undisclosed employer (2), HSBC (2), Hays Technology (2), Carrington Recruitment Solutions Ltd (2)
 
 ## Compensation
 
 | Metric | Value |
 |---|---:|
-| Median | £52k |
-| Middle 50% | £44k – £85k |
-| Postings with disclosed pay | 25 |
-| Pay disclosure rate | 44% |
-| Predicted-salary share | 56% |
+| Median | £78k |
+| Middle 50% | £48k – £106k |
+| Postings with disclosed pay | 34 |
+| Pay disclosure rate | 49% |
+| Predicted-salary share | 51% |
 
-Predicted salaries are excluded from the median. 44% disclosure means the band is directional.
+Predicted salaries are excluded from the median. 49% disclosure means the band is directional.
 
 ## Most requested skills
 
 | Skill | Postings | Share |
 |---|---:|---:|
-| Power BI | 6 | 38% |
-| SQL | 5 | 31% |
-| Excel | 4 | 25% |
-| Microsoft Fabric | 3 | 19% |
-| Python | 2 | 12% |
-| Copilot | 2 | 12% |
-| Data Visualization | 2 | 12% |
-| Power Query | 2 | 12% |
-| Tableau | 1 | 6% |
-| Databricks | 1 | 6% |
+| SQL | 5 | 22% |
+| Power BI | 5 | 22% |
+| Excel | 4 | 17% |
+| Data Visualization | 3 | 13% |
+| Microsoft Fabric | 3 | 13% |
+| Python | 2 | 9% |
+| Databricks | 2 | 9% |
+| Copilot | 2 | 9% |
+| Power Query | 2 | 9% |
+| Tableau | 1 | 4% |
 
-Shares cover the 28% of analysed postings that yielded skill evidence. Adzuna truncates descriptions, so missing text is not proof a skill was absent.
+Shares cover the 33% of analysed postings that yielded skill evidence. Adzuna truncates descriptions, so missing text is not proof a skill was absent.
 
 ## Insights
 
-- **[High · n=57]** 57 relevant postings were analysed from 281 fetched; Adzuna reports 380 matching ads for the primary query, after 106 duplicates were removed.
-- **[High · n=57]** 81% of relevant postings were created in the last 14 days; the median age is 2.88 days.
-- **[High · n=57]** 47 distinct employers are hiring; the top employers are Adecco (3), WPP Media (3), Bloomberg (2). The top 5 account for 21% of postings.
-- **[Medium · n=25]** Median disclosed salary is **£52k** (IQR **£44k – £85k**) from **25** postings.
-- **[High · n=57]** 44% of relevant postings disclose pay; 56% carry Adzuna-predicted salaries, which are excluded from the median.
-- **[Low · n=16]** The most requested skills are Power BI (38%), SQL (31%), Excel (25%).
+- **[High · n=69]** **69** relevant postings were analysed from **347** fetched; Adzuna reports **380** matching ads for the primary query, after **124** duplicates were removed.
+- **[High · n=69]** **80%** of relevant postings were created in the last 14 days; the median age is **3.5** days.
+- **[High · n=69]** **57** distinct employers are hiring; the top employers are Data Idols (4), Undisclosed employer (2), HSBC (2). The top 5 account for **17%** of postings.
+- **[Medium · n=34]** Median disclosed salary is **£78k** (IQR **£48k – £106k**) from **34** postings.
+- **[High · n=69]** **49%** of relevant postings disclose pay; **51%** carry Adzuna-predicted salaries, which are excluded from the median.
+- **[Medium · n=23]** The most requested skills are **SQL** (22%), **Power BI** (22%), **Excel** (17%).
 
 ## Recommendations
 
-- **Suggested title:** Data Analyst (Power BI/SQL)
-- **Salary band:** £44k – £85k
-- **Lead with:** Power BI, SQL, Excel, Microsoft Fabric, Python
-- **Title variants to test:** Data Analyst, Junior Data Analyst, BI Analyst, Business Intelligence Analyst, Analytics Associate, Business Data Analyst, Analytics Analyst, Reporting Analyst
+- **Suggested title:** Data Analyst (SQL/Power BI)
+- **Salary band:** £48k – £106k
+- **Lead with:** SQL, Power BI, Excel, Data Visualization, Microsoft Fabric
+- **Title variants to test:** Data Analyst, Junior Data Analyst, Senior Data Analyst, Business Data Analyst, Analytics Specialist, Analytics Analyst, BI Analyst, Reporting Analyst
 - Title reflects the primary search wording; the band is the middle 50% of disclosed salaries; the skills are the most frequently requested technical skills.
 
 ## Hiring outlook
 
-**Competitive** — The market is competitive based on 57 relevant postings and 47 distinct employers.
+**Competitive** — 69 relevant ads from 57 employers, with a median age of 3.5 days; many employers are chasing the same profile.
 
 ## Run notes
 
 - No clarifying questions were needed; the request was specific.
-- Postings fetched: 281; analysed: 57; duplicates removed: 106.
-- Broadening attempts: 1; API calls: 10; cache hits: 9.
+- Postings fetched: 347; analysed: 69; duplicates removed: 124.
+- Broadening attempts: 1; API calls: 11; cache hits: 9.
 **Assumptions:**
 - Structured Adzuna salaries are treated as annual values; values below 500 are treated as hourly and annualised at 2,080 hours/year.
 - Salaries parsed from descriptions are annualised (hourly x 2,080, monthly x 12, weekly x 52).
 - Predicted salaries are excluded from the median and reported separately.
-- Only 28% of postings yielded skill evidence; Adzuna truncates descriptions, so skill shares cover those postings only.
+- Only 33% of postings yielded skill evidence; Adzuna truncates descriptions, so skill shares cover those postings only.
 - Seniority was not specified; assumed mid-level.
+**Non-fatal errors:** 1 (see JSON for details).
 
 ## Method
 
-- Source: Adzuna API, retrieved 2026-12-12T07:34:35 UTC.
-- Window: postings up to 30 days old; query variants: Data Analyst, Junior Data Analyst, BI Analyst, Business Intelligence Analyst, Analytics Associate, Business Data Analyst, Analytics Analyst, Reporting Analyst
+- Source: Adzuna API, retrieved 2026-12-12T08:01:42 UTC.
+- Window: postings up to 30 days old; query variants: Data Analyst, Junior Data Analyst, Senior Data Analyst, Business Data Analyst, Analytics Specialist, Analytics Analyst, BI Analyst, Reporting Analyst
 - Dedupe: exact id, company+title+location fingerprint, and 5-gram description similarity (Jaccard >= 0.85).
 - Salary: disclosed structured values plus salary strings parsed from descriptions; predicted salaries excluded; annualised to the local currency.
 - Confidence: computed from evidence count, consistency and data quality (see app/analysis/confidence.py).

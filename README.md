@@ -170,10 +170,10 @@ Two runs are in [`samples/`](samples/):
 | [`clear_data_analyst_london`](samples/clear_data_analyst_london/) | `Data Analyst, London` | Clear request → no pause → brief |
 | [`ambiguous_engineer_texas`](samples/ambiguous_engineer_texas/) | `Engineer, Texas` | Ambiguous request → 2 questions → resume → brief |
 
-The London run analysed **57 relevant postings** from 47 employers and found a **£52k median**
-disclosed salary (middle 50% £44k–£85k, n=25, 44% disclosure). The Austin run analysed **55 relevant
-postings** after clarification and found a **$165k median** (middle 50% $143k–$192k, n=17, 31%
-disclosure); it also flags that only 36% of postings name the target location, so demand is an upper
+The London run analysed **69 relevant postings** from 57 employers and found a **£78k median**
+disclosed salary (middle 50% £48k–£106k, n=34, 49% disclosure). The Austin run analysed **77 relevant
+postings** after clarification and found a **$165k median** (middle 50% $125k–$173k, n=25, 32%
+disclosure); it also flags that only 43% of postings name the target location, so demand is an upper
 bound. Both briefs carry confidence tags, skill-evidence coverage and run notes.
 
 Regenerate both with:
@@ -307,7 +307,7 @@ pytest -q
 
 Covers salary parsing/normalization, dedupe, skill canonicalization, role/location rules, confidence
 boundaries, outlook rules, and graph paths: clear skip, ambiguous interrupt/resume, retry cap,
-zero-result handling and LLM-guided paths. **58 tests passing.**
+zero-result handling and LLM-guided paths. **59 tests passing.**
 
 ---
 

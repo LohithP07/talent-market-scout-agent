@@ -237,6 +237,16 @@ def _usable_text(text: str, minimum_words: int = 4) -> bool:
     return len(stripped) >= 20 and len(stripped.split()) >= minimum_words
 
 
+def _append_caveats(summary: str, caveats: list[str]) -> str:
+    """Attach data-quality caveats without adding a fourth sentence."""
+    if not caveats:
+        return summary
+    base = (summary or "").rstrip()
+    if base and base[-1] in ".!?":
+        base = base[:-1]
+    return f"{base}; caveat: {'; '.join(caveats)}."
+
+
 def _polish_analysis(state: dict, stats: dict, analysis: dict) -> tuple[dict, list[dict]]:
     settings = get_settings()
     if not settings.has_llm():
@@ -328,7 +338,7 @@ def write_brief(state: dict) -> dict:
             f"only {location_match:.0%} of postings name the target location, so demand is an upper bound"
         )
     if caveats and "caveat:" not in summary_lower:
-        summary = summary.rstrip() + " Caveat: " + "; ".join(caveats) + "."
+        summary = _append_caveats(summary, caveats)
     summary = compact_money(summary, compensation.get("currency", ""))
 
     brief = MarketBrief(

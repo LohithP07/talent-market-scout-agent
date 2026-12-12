@@ -17,21 +17,21 @@
     "Structured Adzuna salaries are treated as annual values; values below 500 are treated as hourly and annualised at 2,080 hours/year.",
     "Salaries parsed from descriptions are annualised (hourly x 2,080, monthly x 12, weekly x 52).",
     "Predicted salaries are excluded from the median and reported separately.",
-    "Only 47% of postings yielded skill evidence; Adzuna truncates descriptions, so skill shares cover those postings only.",
-    "Only 36% of postings match the target location string; the market scope may be wider."
+    "Only 48% of postings yielded skill evidence; Adzuna truncates descriptions, so skill shares cover those postings only.",
+    "Only 43% of postings match the target location string; the market scope may be wider."
   ],
-  "postings_fetched": 83,
-  "duplicates_removed": 7,
-  "postings_analysed": 55,
+  "postings_fetched": 113,
+  "duplicates_removed": 11,
+  "postings_analysed": 77,
   "retries_used": 0,
   "broadening": [],
   "errors": [],
-  "api_calls": 6,
-  "cache_hits": 3,
+  "api_calls": 5,
+  "cache_hits": 5,
   "model": "gemini-3.5-flash-lite",
   "fallback_model": "gemini-3.1-flash-lite",
   "prompt_version": "2026-12-12.1",
   "data_source": "Adzuna API",
-  "generated_at": "2026-12-12T07:35:29.943730+00:00",
-  "duration_seconds": 49.1
+  "generated_at": "2026-12-12T08:02:29.398590+00:00",
+  "duration_seconds": 47.15
 }

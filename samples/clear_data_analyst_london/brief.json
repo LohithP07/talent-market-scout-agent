@@ -4,56 +4,56 @@
   "country": "gb",
   "currency": "GBP",
   "period": "year",
-  "as_of": "2026-12-12T07:34:35.802294+00:00",
-  "summary": "Demand for Data Analyst (Power BI/SQL) is competitive: 57 relevant postings from 47 employers, with a median age of 2.9 days. Disclosed pay has a median of £52k (IQR £44k – £85k) from 25 postings; only 44% of ads disclose pay, so treat the band as directional. The most requested skills are Power BI, SQL and Excel; lead the job description with them. Caveat: skill shares cover the 28% of postings with usable evidence.",
+  "as_of": "2026-12-12T08:01:42.449977+00:00",
+  "summary": "Demand for Data Analyst (SQL/Power BI) is competitive: 69 relevant postings from 57 employers, with a median age of 3.5 days. Disclosed pay has a median of £78k (IQR £48k – £106k) from 34 postings; only 49% of ads disclose pay, so treat the band as directional. The most requested skills are SQL, Power BI and Excel; lead the job description with them; caveat: skill shares cover the 33% of postings with usable evidence.",
   "market_size_estimate": 380,
   "demand": {
     "market_count": 380,
-    "fetched": 281,
-    "deduped": 175,
-    "relevant": 57,
-    "duplicates_removed": 106,
-    "median_age_days": 2.88,
-    "stale_share": 0.0175,
-    "recent_14d_share": 0.807,
-    "employer_count": 47,
+    "fetched": 347,
+    "deduped": 223,
+    "relevant": 69,
+    "duplicates_removed": 124,
+    "median_age_days": 3.49,
+    "stale_share": 0.0,
+    "recent_14d_share": 0.7971,
+    "employer_count": 57,
     "top_employers": [
       {
-        "employer": "Adecco",
-        "count": 3
-      },
-      {
-        "employer": "WPP Media",
-        "count": 3
-      },
-      {
-        "employer": "Bloomberg",
-        "count": 2
+        "employer": "Data Idols",
+        "count": 4
       },
       {
         "employer": "Undisclosed employer",
         "count": 2
       },
       {
+        "employer": "HSBC",
+        "count": 2
+      },
+      {
         "employer": "Hays Technology",
+        "count": 2
+      },
+      {
+        "employer": "Carrington Recruitment Solutions Ltd",
         "count": 2
       }
     ],
-    "top5_share": 0.2105,
-    "top1_share": 0.0526,
-    "remote_share": 0.1053,
-    "location_match": 0.8421
+    "top5_share": 0.1739,
+    "top1_share": 0.058,
+    "remote_share": 0.0725,
+    "location_match": 0.8551
   },
   "compensation": {
     "currency": "GBP",
     "period": "year",
-    "n_disclosed": 25,
-    "median": 51950.0,
-    "p25": 43500.0,
-    "p75": 85000.0,
-    "disclosure_rate": 0.4386,
-    "predicted_share": 0.5614,
-    "n_predicted": 32,
+    "n_disclosed": 34,
+    "median": 77500.0,
+    "p25": 47875.0,
+    "p75": 106250.0,
+    "disclosure_rate": 0.4928,
+    "predicted_share": 0.5072,
+    "n_predicted": 35,
     "assumptions": [
       "Structured Adzuna salaries are treated as annual values; values below 500 are treated as hourly and annualised at 2,080 hours/year.",
       "Salaries parsed from descriptions are annualised (hourly x 2,080, monthly x 12, weekly x 52).",
@@ -62,135 +62,170 @@
   },
   "skills": [
     {
-      "skill": "Power BI",
-      "count": 6,
-      "share": 0.375,
+      "skill": "SQL",
+      "count": 5,
+      "share": 0.2174,
       "category": "technical"
     },
     {
-      "skill": "SQL",
+      "skill": "Power BI",
       "count": 5,
-      "share": 0.3125,
+      "share": 0.2174,
       "category": "technical"
     },
     {
       "skill": "Excel",
       "count": 4,
-      "share": 0.25,
+      "share": 0.1739,
       "category": "technical"
+    },
+    {
+      "skill": "Sales",
+      "count": 4,
+      "share": 0.1739,
+      "category": "domain"
+    },
+    {
+      "skill": "Data Visualization",
+      "count": 3,
+      "share": 0.1304,
+      "category": "technical"
+    },
+    {
+      "skill": "Leadership",
+      "count": 3,
+      "share": 0.1304,
+      "category": "soft"
     },
     {
       "skill": "Microsoft Fabric",
       "count": 3,
-      "share": 0.1875,
+      "share": 0.1304,
       "category": "technical"
     },
     {
       "skill": "Python",
       "count": 2,
-      "share": 0.125,
+      "share": 0.087,
+      "category": "technical"
+    },
+    {
+      "skill": "Databricks",
+      "count": 2,
+      "share": 0.087,
       "category": "technical"
     },
     {
       "skill": "Communication",
       "count": 2,
-      "share": 0.125,
+      "share": 0.087,
       "category": "soft"
     },
     {
       "skill": "Copilot",
       "count": 2,
-      "share": 0.125,
+      "share": 0.087,
       "category": "technical"
-    },
-    {
-      "skill": "Data Visualization",
-      "count": 2,
-      "share": 0.125,
-      "category": "technical"
-    },
-    {
-      "skill": "Leadership",
-      "count": 2,
-      "share": 0.125,
-      "category": "soft"
     },
     {
       "skill": "Power Query",
       "count": 2,
-      "share": 0.125,
+      "share": 0.087,
       "category": "technical"
     },
     {
       "skill": "Tableau",
       "count": 1,
-      "share": 0.0625,
+      "share": 0.0435,
       "category": "technical"
     },
     {
-      "skill": "Databricks",
+      "skill": "Azure",
       "count": 1,
-      "share": 0.0625,
+      "share": 0.0435,
       "category": "technical"
     },
     {
       "skill": "R",
       "count": 1,
-      "share": 0.0625,
+      "share": 0.0435,
       "category": "technical"
     },
     {
       "skill": "Statistics",
       "count": 1,
-      "share": 0.0625,
+      "share": 0.0435,
       "category": "technical"
     },
     {
-      "skill": "Amazon",
+      "skill": "Data Warehousing",
       "count": 1,
-      "share": 0.0625,
+      "share": 0.0435,
+      "category": "technical"
+    },
+    {
+      "skill": "MongoDB",
+      "count": 1,
+      "share": 0.0435,
+      "category": "technical"
+    },
+    {
+      "skill": "Accounting",
+      "count": 1,
+      "share": 0.0435,
+      "category": "domain"
+    },
+    {
+      "skill": "Actimize",
+      "count": 1,
+      "share": 0.0435,
       "category": "technical"
     },
     {
       "skill": "Claude",
       "count": 1,
-      "share": 0.0625,
+      "share": 0.0435,
+      "category": "technical"
+    },
+    {
+      "skill": "ClickHouse",
+      "count": 1,
+      "share": 0.0435,
       "category": "technical"
     },
     {
       "skill": "DAX",
       "count": 1,
-      "share": 0.0625,
+      "share": 0.0435,
       "category": "technical"
     },
     {
-      "skill": "Microsoft Dynamics 365",
+      "skill": "DuckDB",
       "count": 1,
-      "share": 0.0625,
+      "share": 0.0435,
       "category": "technical"
     },
     {
       "skill": "Patient Care",
       "count": 1,
-      "share": 0.0625,
+      "share": 0.0435,
       "category": "domain"
     },
     {
       "skill": "Workday",
       "count": 1,
-      "share": 0.0625,
+      "share": 0.0435,
       "category": "technical"
     }
   ],
-  "skill_coverage": 0.2807,
+  "skill_coverage": 0.3333,
   "insights": [
     {
       "key": "demand_volume",
-      "statement": "57 relevant postings were analysed from 281 fetched; Adzuna reports 380 matching ads for the primary query, after 106 duplicates were removed.",
+      "statement": "**69** relevant postings were analysed from **347** fetched; Adzuna reports **380** matching ads for the primary query, after **124** duplicates were removed.",
       "confidence": "High",
-      "evidence_count": 57,
+      "evidence_count": 69,
       "evidence_ids": [
-        "6000585977",
         "6000423955",
         "5999891191",
         "5999754587",
@@ -199,17 +234,17 @@
         "5998949176",
         "5998043809",
         "5998041864",
-        "5997893196"
+        "5997893196",
+        "5997893168"
       ],
-      "rationale": "Demand: n=57; consistency=1.00; data quality=0.84 -> High."
+      "rationale": "Demand: n=69; consistency=1.00; data quality=0.86 -> High."
     },
     {
       "key": "demand_recency",
-      "statement": "81% of relevant postings were created in the last 14 days; the median age is 2.88 days.",
+      "statement": "**80%** of relevant postings were created in the last 14 days; the median age is **3.5** days.",
       "confidence": "High",
-      "evidence_count": 57,
+      "evidence_count": 69,
       "evidence_ids": [
-        "6000585977",
         "6000423955",
         "5999891191",
         "5999754587",
@@ -218,17 +253,17 @@
         "5998949176",
         "5998043809",
         "5998041864",
-        "5997893196"
+        "5997893196",
+        "5997893168"
       ],
-      "rationale": "Demand: n=57; consistency=1.00; data quality=0.84 -> High."
+      "rationale": "Demand: n=69; consistency=1.00; data quality=0.86 -> High."
     },
     {
       "key": "demand_employers",
-      "statement": "47 distinct employers are hiring; the top employers are Adecco (3), WPP Media (3), Bloomberg (2). The top 5 account for 21% of postings.",
+      "statement": "**57** distinct employers are hiring; the top employers are Data Idols (4), Undisclosed employer (2), HSBC (2). The top 5 account for **17%** of postings.",
       "confidence": "High",
-      "evidence_count": 57,
+      "evidence_count": 69,
       "evidence_ids": [
-        "6000585977",
         "6000423955",
         "5999891191",
         "5999754587",
@@ -237,17 +272,17 @@
         "5998949176",
         "5998043809",
         "5998041864",
-        "5997893196"
+        "5997893196",
+        "5997893168"
       ],
-      "rationale": "Employers: n=57; consistency=1.00; data quality=0.95 -> High."
+      "rationale": "Employers: n=69; consistency=1.00; data quality=0.95 -> High."
     },
     {
       "key": "compensation_median",
-      "statement": "Median disclosed salary is **£52k** (IQR **£44k – £85k**) from **25** postings.",
+      "statement": "Median disclosed salary is **£78k** (IQR **£48k – £106k**) from **34** postings.",
       "confidence": "Medium",
-      "evidence_count": 25,
+      "evidence_count": 34,
       "evidence_ids": [
-        "6000585977",
         "6000423955",
         "5999891191",
         "5999754587",
@@ -256,17 +291,17 @@
         "5998949176",
         "5998043809",
         "5998041864",
-        "5997893196"
+        "5997893196",
+        "5997893168"
       ],
-      "rationale": "Compensation: n=25; consistency=0.20; data quality=0.44 -> Medium."
+      "rationale": "Compensation: n=34; consistency=0.25; data quality=0.49 -> Medium."
     },
     {
       "key": "compensation_disclosure",
-      "statement": "44% of relevant postings disclose pay; 56% carry Adzuna-predicted salaries, which are excluded from the median.",
+      "statement": "**49%** of relevant postings disclose pay; **51%** carry Adzuna-predicted salaries, which are excluded from the median.",
       "confidence": "High",
-      "evidence_count": 57,
+      "evidence_count": 69,
       "evidence_ids": [
-        "6000585977",
         "6000423955",
         "5999891191",
         "5999754587",
@@ -275,17 +310,17 @@
         "5998949176",
         "5998043809",
         "5998041864",
-        "5997893196"
+        "5997893196",
+        "5997893168"
       ],
-      "rationale": "Pay-disclosure fact across n=57 postings."
+      "rationale": "Pay-disclosure fact across n=69 postings."
     },
     {
       "key": "skills_top",
-      "statement": "The most requested skills are Power BI (38%), SQL (31%), Excel (25%).",
-      "confidence": "Low",
-      "evidence_count": 16,
+      "statement": "The most requested skills are **SQL** (22%), **Power BI** (22%), **Excel** (17%).",
+      "confidence": "Medium",
+      "evidence_count": 23,
       "evidence_ids": [
-        "6000585977",
         "6000423955",
         "5999891191",
         "5999754587",
@@ -294,45 +329,46 @@
         "5998949176",
         "5998043809",
         "5998041864",
-        "5997893196"
+        "5997893196",
+        "5997893168"
       ],
-      "rationale": "Skills: n=16; consistency=0.38; data quality=0.28 -> Low."
+      "rationale": "Skills: n=23; consistency=0.22; data quality=0.33 -> Medium."
     }
   ],
   "recommendations": {
-    "title": "Data Analyst (Power BI/SQL)",
+    "title": "Data Analyst (SQL/Power BI)",
     "title_variants": [
       "Data Analyst",
       "Junior Data Analyst",
-      "BI Analyst",
-      "Business Intelligence Analyst",
-      "Analytics Associate",
+      "Senior Data Analyst",
       "Business Data Analyst",
+      "Analytics Specialist",
       "Analytics Analyst",
+      "BI Analyst",
       "Reporting Analyst"
     ],
-    "salary_band_low": 43500.0,
-    "salary_band_high": 85000.0,
+    "salary_band_low": 47875.0,
+    "salary_band_high": 106250.0,
     "currency": "GBP",
     "top_skills": [
-      "Power BI",
       "SQL",
+      "Power BI",
       "Excel",
-      "Microsoft Fabric",
-      "Python"
+      "Data Visualization",
+      "Microsoft Fabric"
     ],
     "rationale": "Title reflects the primary search wording; the band is the middle 50% of disclosed salaries; the skills are the most frequently requested technical skills."
   },
   "hiring_outlook": {
     "verdict": "Competitive",
-    "reason": "The market is competitive based on 57 relevant postings and 47 distinct employers.",
+    "reason": "69 relevant ads from 57 employers, with a median age of 3.5 days; many employers are chasing the same profile.",
     "inputs": {
-      "relevant": 57,
-      "employers": 47,
-      "stale_share": 0.0175,
-      "top5_share": 0.2105,
-      "pay_disclosure_rate": 0.4386,
-      "iqr_ratio": 0.7988,
+      "relevant": 69,
+      "employers": 57,
+      "stale_share": 0.0,
+      "top5_share": 0.1739,
+      "pay_disclosure_rate": 0.4928,
+      "iqr_ratio": 0.7532,
       "rule": "many_employers"
     }
   },
@@ -342,12 +378,12 @@
       "Structured Adzuna salaries are treated as annual values; values below 500 are treated as hourly and annualised at 2,080 hours/year.",
       "Salaries parsed from descriptions are annualised (hourly x 2,080, monthly x 12, weekly x 52).",
       "Predicted salaries are excluded from the median and reported separately.",
-      "Only 28% of postings yielded skill evidence; Adzuna truncates descriptions, so skill shares cover those postings only.",
+      "Only 33% of postings yielded skill evidence; Adzuna truncates descriptions, so skill shares cover those postings only.",
       "Seniority was not specified; assumed mid-level."
     ],
-    "postings_fetched": 281,
-    "duplicates_removed": 106,
-    "postings_analysed": 57,
+    "postings_fetched": 347,
+    "duplicates_removed": 124,
+    "postings_analysed": 69,
     "retries_used": 1,
     "broadening": [
       {
@@ -355,11 +391,11 @@
         "title_variants": [
           "Data Analyst",
           "Junior Data Analyst",
-          "BI Analyst",
-          "Business Intelligence Analyst",
-          "Analytics Associate",
+          "Senior Data Analyst",
           "Business Data Analyst",
+          "Analytics Specialist",
           "Analytics Analyst",
+          "BI Analyst",
           "Reporting Analyst"
         ],
         "title_only": false,
@@ -368,19 +404,25 @@
         "reason": "Too few relevant postings; broadening title matching and location radius."
       }
     ],
-    "errors": [],
-    "api_calls": 10,
+    "errors": [
+      {
+        "stage": "search_tool",
+        "error": "Adzuna HTTP 503: <!DOCTYPE html>\n<html>\n<!-- This file is managed by Chef -->\n    <head>\n        <meta charset=\"UTF-8\">\n        <title>Uh oh, something isn't right</title>\n        <meta name=\"HandheldFriendly\" content=\"True\">\n        <meta name=\"MobileOptimized\" content=\"320\">\n        <meta name=\"format-detection\" content=\"telephone=no\">\n        <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n",
+        "at": "2026-12-12T08:01:24.520721+00:00"
+      }
+    ],
+    "api_calls": 11,
     "cache_hits": 9,
     "model": "gemini-3.5-flash-lite",
     "fallback_model": "gemini-3.1-flash-lite",
     "prompt_version": "2026-12-12.1",
     "data_source": "Adzuna API",
-    "generated_at": "2026-12-12T07:34:35.802294+00:00",
-    "duration_seconds": 26.54
+    "generated_at": "2026-12-12T08:01:42.449977+00:00",
+    "duration_seconds": 27.12
   },
   "method": [
-    "Source: Adzuna API, retrieved 2026-12-12T07:34:35 UTC.",
-    "Window: postings up to 30 days old; query variants: Data Analyst, Junior Data Analyst, BI Analyst, Business Intelligence Analyst, Analytics Associate, Business Data Analyst, Analytics Analyst, Reporting Analyst",
+    "Source: Adzuna API, retrieved 2026-12-12T08:01:42 UTC.",
+    "Window: postings up to 30 days old; query variants: Data Analyst, Junior Data Analyst, Senior Data Analyst, Business Data Analyst, Analytics Specialist, Analytics Analyst, BI Analyst, Reporting Analyst",
     "Dedupe: exact id, company+title+location fingerprint, and 5-gram description similarity (Jaccard >= 0.85).",
     "Salary: disclosed structured values plus salary strings parsed from descriptions; predicted salaries excluded; annualised to the local currency.",
     "Confidence: computed from evidence count, consistency and data quality (see app/analysis/confidence.py).",

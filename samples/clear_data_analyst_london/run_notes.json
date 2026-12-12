@@ -4,12 +4,12 @@
     "Structured Adzuna salaries are treated as annual values; values below 500 are treated as hourly and annualised at 2,080 hours/year.",
     "Salaries parsed from descriptions are annualised (hourly x 2,080, monthly x 12, weekly x 52).",
     "Predicted salaries are excluded from the median and reported separately.",
-    "Only 28% of postings yielded skill evidence; Adzuna truncates descriptions, so skill shares cover those postings only.",
+    "Only 33% of postings yielded skill evidence; Adzuna truncates descriptions, so skill shares cover those postings only.",
     "Seniority was not specified; assumed mid-level."
   ],
-  "postings_fetched": 281,
-  "duplicates_removed": 106,
-  "postings_analysed": 57,
+  "postings_fetched": 347,
+  "duplicates_removed": 124,
+  "postings_analysed": 69,
   "retries_used": 1,
   "broadening": [
     {
@@ -17,11 +17,11 @@
       "title_variants": [
         "Data Analyst",
         "Junior Data Analyst",
-        "BI Analyst",
-        "Business Intelligence Analyst",
-        "Analytics Associate",
+        "Senior Data Analyst",
         "Business Data Analyst",
+        "Analytics Specialist",
         "Analytics Analyst",
+        "BI Analyst",
         "Reporting Analyst"
       ],
       "title_only": false,
@@ -30,13 +30,19 @@
       "reason": "Too few relevant postings; broadening title matching and location radius."
     }
   ],
-  "errors": [],
-  "api_calls": 10,
+  "errors": [
+    {
+      "stage": "search_tool",
+      "error": "Adzuna HTTP 503: <!DOCTYPE html>\n<html>\n<!-- This file is managed by Chef -->\n    <head>\n        <meta charset=\"UTF-8\">\n        <title>Uh oh, something isn't right</title>\n        <meta name=\"HandheldFriendly\" content=\"True\">\n        <meta name=\"MobileOptimized\" content=\"320\">\n        <meta name=\"format-detection\" content=\"telephone=no\">\n        <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n",
+      "at": "2026-12-12T08:01:24.520721+00:00"
+    }
+  ],
+  "api_calls": 11,
   "cache_hits": 9,
   "model": "gemini-3.5-flash-lite",
   "fallback_model": "gemini-3.1-flash-lite",
   "prompt_version": "2026-12-12.1",
   "data_source": "Adzuna API",
-  "generated_at": "2026-12-12T07:34:35.802294+00:00",
-  "duration_seconds": 26.54
+  "generated_at": "2026-12-12T08:01:42.449977+00:00",
+  "duration_seconds": 27.12
 }

@@ -20,8 +20,8 @@ produced it.
 
 ## Runs
 
-- `clear_data_analyst_london/` — `Data Analyst, London`; no pause. 57 relevant postings from 47
-  employers; median disclosed pay £52k (middle 50% £44k–£85k, n=25, 44% disclosure).
+- `clear_data_analyst_london/` — `Data Analyst, London`; no pause. 69 relevant postings from 57
+  employers; median disclosed pay £78k (middle 50% £48k–£106k, n=34, 49% disclosure).
 - `ambiguous_engineer_texas/` — `Engineer, Texas`; pauses to ask which discipline and which part of
-  Texas, then resumes on the same thread. 55 relevant postings; median disclosed pay $165k (n=17,
-  31% disclosure). Only 36% of postings name Austin, so the brief labels demand an upper bound.
+  Texas, then resumes on the same thread. 77 relevant postings; median disclosed pay $165k (n=25,
+  32% disclosure). Only 43% of postings name Austin, so the brief labels demand an upper bound.

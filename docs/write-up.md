@@ -37,10 +37,10 @@ open-ended answer becomes a recorded assumption rather than blocking the run.
 
 ## What it produced
 
-Two live runs are in `samples/`. **Data Analyst, London:** 57 relevant postings from 47 employers,
-median disclosed pay **£52k** (middle 50% £44k–£85k, n=25, 44% disclosure), with Power BI, SQL and
+Two live runs are in `samples/`. **Data Analyst, London:** 69 relevant postings from 57 employers,
+median disclosed pay **£78k** (middle 50% £48k–£106k, n=34, 49% disclosure), with SQL, Power BI and
 Excel leading the skills. **Engineer, Texas:** the agent paused, asked which discipline and which part
-of Texas, then analysed 55 postings with a **$165k** median (n=17, 31% disclosure); because only 36%
+of Texas, then analysed 77 postings with a **$165k** median (n=25, 32% disclosure); because only 43%
 of postings named Austin, it labels demand an upper bound rather than a local count.
 
 ## Failure modes

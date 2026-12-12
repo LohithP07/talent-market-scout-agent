@@ -4,23 +4,27 @@
   "country": "us",
   "currency": "USD",
   "period": "year",
-  "as_of": "2026-12-12T07:35:29.943730+00:00",
-  "summary": "Demand for Software Engineer (Java/Angular) is competitive: 55 relevant postings from 35 employers, with a median age of 6.5 days. Disclosed pay has a median of $165k (IQR $143k – $192k) from 17 postings; only 31% of ads disclose pay, so treat the band as directional. The most requested skills are Java, Angular and SQL; lead the job description with them. Caveat: skill shares cover the 47% of postings with usable evidence; only 36% of postings name the target location, so demand is an upper bound.",
+  "as_of": "2026-12-12T08:02:29.398590+00:00",
+  "summary": "This role is competitive, supported by 77 relevant postings from 49 employers and a median age of 6.1 days. You should pay a median salary of $165k with a range between $125k and $173k based on 25 disclosed postings. The job description should lead with Java, SQL, and Python; caveat: only 32% of ads disclose pay, so the band is directional; skill shares cover the 48% of postings with usable evidence; only 43% of postings name the target location, so demand is an upper bound.",
   "market_size_estimate": 83,
   "demand": {
     "market_count": 83,
-    "fetched": 83,
-    "deduped": 76,
-    "relevant": 55,
-    "duplicates_removed": 7,
-    "median_age_days": 6.47,
+    "fetched": 113,
+    "deduped": 102,
+    "relevant": 77,
+    "duplicates_removed": 11,
+    "median_age_days": 6.11,
     "stale_share": 0.0,
-    "recent_14d_share": 0.7455,
-    "employer_count": 35,
+    "recent_14d_share": 0.8312,
+    "employer_count": 49,
     "top_employers": [
       {
         "employer": "Charles Schwab",
-        "count": 7
+        "count": 9
+      },
+      {
+        "employer": "Visa",
+        "count": 4
       },
       {
         "employer": "Capital One",
@@ -31,29 +35,25 @@
         "count": 3
       },
       {
-        "employer": "Deloitte",
-        "count": 3
-      },
-      {
-        "employer": "Insight Global",
+        "employer": "Fathom Management LLC",
         "count": 3
       }
     ],
-    "top5_share": 0.3636,
-    "top1_share": 0.1273,
-    "remote_share": 0.1818,
-    "location_match": 0.3636
+    "top5_share": 0.2987,
+    "top1_share": 0.1169,
+    "remote_share": 0.1558,
+    "location_match": 0.4286
   },
   "compensation": {
     "currency": "USD",
     "period": "year",
-    "n_disclosed": 17,
-    "median": 165360.0,
-    "p25": 142750.0,
-    "p75": 192400.0,
-    "disclosure_rate": 0.3091,
-    "predicted_share": 0.6909,
-    "n_predicted": 38,
+    "n_disclosed": 25,
+    "median": 165000.0,
+    "p25": 125000.0,
+    "p75": 173350.0,
+    "disclosure_rate": 0.3247,
+    "predicted_share": 0.6753,
+    "n_predicted": 52,
     "assumptions": [
       "Structured Adzuna salaries are treated as annual values; values below 500 are treated as hourly and annualised at 2,080 hours/year.",
       "Salaries parsed from descriptions are annualised (hourly x 2,080, monthly x 12, weekly x 52).",
@@ -63,317 +63,394 @@
   "skills": [
     {
       "skill": "Java",
-      "count": 12,
-      "share": 0.4615,
-      "category": "technical"
-    },
-    {
-      "skill": "Angular",
-      "count": 6,
-      "share": 0.2308,
+      "count": 15,
+      "share": 0.4054,
       "category": "technical"
     },
     {
       "skill": "SQL",
-      "count": 4,
-      "share": 0.1538,
-      "category": "technical"
-    },
-    {
-      "skill": "TypeScript",
-      "count": 4,
-      "share": 0.1538,
-      "category": "technical"
-    },
-    {
-      "skill": "React",
-      "count": 4,
-      "share": 0.1538,
-      "category": "technical"
-    },
-    {
-      "skill": ".NET",
-      "count": 4,
-      "share": 0.1538,
-      "category": "technical"
-    },
-    {
-      "skill": "Microservices",
-      "count": 4,
-      "share": 0.1538,
+      "count": 7,
+      "share": 0.1892,
       "category": "technical"
     },
     {
       "skill": "Python",
+      "count": 7,
+      "share": 0.1892,
+      "category": "technical"
+    },
+    {
+      "skill": "Angular",
+      "count": 7,
+      "share": 0.1892,
+      "category": "technical"
+    },
+    {
+      "skill": ".NET",
+      "count": 6,
+      "share": 0.1622,
+      "category": "technical"
+    },
+    {
+      "skill": "Microservices",
+      "count": 6,
+      "share": 0.1622,
+      "category": "technical"
+    },
+    {
+      "skill": "TypeScript",
+      "count": 5,
+      "share": 0.1351,
+      "category": "technical"
+    },
+    {
+      "skill": "React",
+      "count": 5,
+      "share": 0.1351,
+      "category": "technical"
+    },
+    {
+      "skill": "JavaScript",
+      "count": 4,
+      "share": 0.1081,
+      "category": "technical"
+    },
+    {
+      "skill": "Spring",
+      "count": 4,
+      "share": 0.1081,
+      "category": "technical"
+    },
+    {
+      "skill": "AWS",
       "count": 3,
-      "share": 0.1154,
+      "share": 0.0811,
+      "category": "technical"
+    },
+    {
+      "skill": "C#",
+      "count": 3,
+      "share": 0.0811,
       "category": "technical"
     },
     {
       "skill": "Oracle",
       "count": 3,
-      "share": 0.1154,
+      "share": 0.0811,
       "category": "technical"
     },
     {
-      "skill": "Spring",
+      "skill": "REST",
       "count": 3,
-      "share": 0.1154,
+      "share": 0.0811,
       "category": "technical"
     },
     {
-      "skill": "JavaScript",
+      "skill": "Spark",
       "count": 2,
-      "share": 0.0769,
-      "category": "technical"
-    },
-    {
-      "skill": "C#",
-      "count": 2,
-      "share": 0.0769,
+      "share": 0.0541,
       "category": "technical"
     },
     {
       "skill": "Machine Learning",
       "count": 2,
-      "share": 0.0769,
+      "share": 0.0541,
       "category": "technical"
+    },
+    {
+      "skill": "Accounting",
+      "count": 2,
+      "share": 0.0541,
+      "category": "domain"
     },
     {
       "skill": "LLM",
       "count": 2,
-      "share": 0.0769,
+      "share": 0.0541,
       "category": "technical"
     },
     {
-      "skill": "Databricks",
-      "count": 1,
-      "share": 0.0385,
+      "skill": "SQL Server",
+      "count": 2,
+      "share": 0.0541,
       "category": "technical"
     },
     {
-      "skill": "Spark",
+      "skill": "Kafka",
       "count": 1,
-      "share": 0.0385,
+      "share": 0.027,
       "category": "technical"
     },
     {
-      "skill": "AWS",
+      "skill": "GCP",
       "count": 1,
-      "share": 0.0385,
+      "share": 0.027,
       "category": "technical"
     },
     {
       "skill": "Node.js",
       "count": 1,
-      "share": 0.0385,
+      "share": 0.027,
+      "category": "technical"
+    },
+    {
+      "skill": "Go",
+      "count": 1,
+      "share": 0.027,
       "category": "technical"
     },
     {
       "skill": "Agile",
       "count": 1,
-      "share": 0.0385,
+      "share": 0.027,
+      "category": "technical"
+    },
+    {
+      "skill": "ASP.NET Core",
+      "count": 1,
+      "share": 0.027,
       "category": "technical"
     },
     {
       "skill": "Android",
       "count": 1,
-      "share": 0.0385,
+      "share": 0.027,
+      "category": "technical"
+    },
+    {
+      "skill": "FastAPI",
+      "count": 1,
+      "share": 0.027,
       "category": "technical"
     },
     {
       "skill": "Leadership",
       "count": 1,
-      "share": 0.0385,
+      "share": 0.027,
       "category": "soft"
     },
     {
-      "skill": "SQL Server",
+      "skill": "NET Core",
       "count": 1,
-      "share": 0.0385,
+      "share": 0.027,
+      "category": "technical"
+    },
+    {
+      "skill": "OAuth2",
+      "count": 1,
+      "share": 0.027,
+      "category": "technical"
+    },
+    {
+      "skill": "Oracle PL/SQL",
+      "count": 1,
+      "share": 0.027,
+      "category": "technical"
+    },
+    {
+      "skill": "S3",
+      "count": 1,
+      "share": 0.027,
+      "category": "technical"
+    },
+    {
+      "skill": "SSO",
+      "count": 1,
+      "share": 0.027,
+      "category": "technical"
+    },
+    {
+      "skill": "Scala",
+      "count": 1,
+      "share": 0.027,
+      "category": "technical"
+    },
+    {
+      "skill": "T-SQL",
+      "count": 1,
+      "share": 0.027,
       "category": "technical"
     },
     {
       "skill": "Vue",
       "count": 1,
-      "share": 0.0385,
+      "share": 0.027,
       "category": "technical"
     },
     {
       "skill": "iOS",
       "count": 1,
-      "share": 0.0385,
+      "share": 0.027,
       "category": "technical"
     }
   ],
-  "skill_coverage": 0.4727,
+  "skill_coverage": 0.4805,
   "insights": [
     {
       "key": "demand_volume",
-      "statement": "**55** relevant postings were analysed from **83** fetched; Adzuna reports **83** matching ads for the primary query, after **7** duplicates were removed.",
+      "statement": "**77** relevant postings were analysed from **113** fetched; Adzuna reports **83** matching ads for the primary query, after **11** duplicates were removed.",
       "confidence": "Low",
-      "evidence_count": 55,
+      "evidence_count": 77,
       "evidence_ids": [
         "5999928661",
         "5999928602",
-        "6000759450",
-        "6000567834",
-        "6000301951",
+        "6000450672",
+        "5999906419",
         "5999906028",
-        "5999904180",
-        "5999404495",
+        "5999416543",
+        "5999249878",
         "5999249425",
-        "5999247249"
+        "5999247465",
+        "5997015107"
       ],
-      "rationale": "Demand: n=55; consistency=1.00; data quality=0.36 -> Low."
+      "rationale": "Demand: n=77; consistency=1.00; data quality=0.43 -> Low."
     },
     {
       "key": "location_scope",
-      "statement": "Only **36%** of analysed postings explicitly name the target location; the rest may be nearby, remote or mislabelled. Treat the demand count as an upper bound on the local market.",
+      "statement": "Only **43%** of analysed postings explicitly name the target location; the rest may be nearby, remote or mislabelled. Treat the demand count as an upper bound on the local market.",
       "confidence": "Low",
-      "evidence_count": 55,
+      "evidence_count": 77,
       "evidence_ids": [
         "5999928661",
         "5999928602",
-        "6000759450",
-        "6000567834",
-        "6000301951",
+        "6000450672",
+        "5999906419",
         "5999906028",
-        "5999904180",
-        "5999404495",
+        "5999416543",
+        "5999249878",
         "5999249425",
-        "5999247249"
+        "5999247465",
+        "5997015107"
       ],
-      "rationale": "Location match 0.36; below the 0.80 scope threshold."
+      "rationale": "Location match 0.43; below the 0.80 scope threshold."
     },
     {
       "key": "demand_recency",
-      "statement": "**75%** of relevant postings were created in the last 14 days; the median age is **6.5** days.",
+      "statement": "**83%** of relevant postings were created in the last 14 days; the median age is **6.1** days.",
       "confidence": "Low",
-      "evidence_count": 55,
+      "evidence_count": 77,
       "evidence_ids": [
         "5999928661",
         "5999928602",
-        "6000759450",
-        "6000567834",
-        "6000301951",
+        "6000450672",
+        "5999906419",
         "5999906028",
-        "5999904180",
-        "5999404495",
+        "5999416543",
+        "5999249878",
         "5999249425",
-        "5999247249"
+        "5999247465",
+        "5997015107"
       ],
-      "rationale": "Demand: n=55; consistency=1.00; data quality=0.36 -> Low."
+      "rationale": "Demand: n=77; consistency=1.00; data quality=0.43 -> Low."
     },
     {
       "key": "demand_employers",
-      "statement": "**35** distinct employers are hiring; the top employers are Charles Schwab (7), Capital One (4), Oracle (3). The top 5 account for **36%** of postings.",
+      "statement": "**49** distinct employers are hiring; the top employers are Charles Schwab (9), Visa (4), Capital One (4). The top 5 account for **30%** of postings.",
       "confidence": "High",
-      "evidence_count": 55,
+      "evidence_count": 77,
       "evidence_ids": [
         "5999928661",
         "5999928602",
-        "6000759450",
-        "6000567834",
-        "6000301951",
+        "6000450672",
+        "5999906419",
         "5999906028",
-        "5999904180",
-        "5999404495",
+        "5999416543",
+        "5999249878",
         "5999249425",
-        "5999247249"
+        "5999247465",
+        "5997015107"
       ],
-      "rationale": "Employers: n=55; consistency=1.00; data quality=0.95 -> High."
+      "rationale": "Employers: n=77; consistency=1.00; data quality=0.95 -> High."
     },
     {
       "key": "compensation_median",
-      "statement": "Median disclosed salary is **$165k** (IQR **$143k – $192k**) from **17** postings.",
+      "statement": "Median disclosed salary is **$165k** (IQR **$125k – $173k**) from **25** postings.",
       "confidence": "Medium",
-      "evidence_count": 17,
+      "evidence_count": 25,
       "evidence_ids": [
         "5999928661",
         "5999928602",
-        "6000759450",
-        "6000567834",
-        "6000301951",
+        "6000450672",
+        "5999906419",
         "5999906028",
-        "5999904180",
-        "5999404495",
+        "5999416543",
+        "5999249878",
         "5999249425",
-        "5999247249"
+        "5999247465",
+        "5997015107"
       ],
-      "rationale": "Compensation: n=17; consistency=0.70; data quality=0.31 -> Medium."
+      "rationale": "Compensation: n=25; consistency=0.71; data quality=0.32 -> Medium."
     },
     {
       "key": "compensation_disclosure",
-      "statement": "**31%** of relevant postings disclose pay; **69%** carry Adzuna-predicted salaries, which are excluded from the median.",
+      "statement": "**32%** of relevant postings disclose pay; **68%** carry Adzuna-predicted salaries, which are excluded from the median.",
       "confidence": "High",
-      "evidence_count": 55,
+      "evidence_count": 77,
       "evidence_ids": [
         "5999928661",
         "5999928602",
-        "6000759450",
-        "6000567834",
-        "6000301951",
+        "6000450672",
+        "5999906419",
         "5999906028",
-        "5999904180",
-        "5999404495",
+        "5999416543",
+        "5999249878",
         "5999249425",
-        "5999247249"
+        "5999247465",
+        "5997015107"
       ],
-      "rationale": "Pay-disclosure fact across n=55 postings."
+      "rationale": "Pay-disclosure fact across n=77 postings."
     },
     {
       "key": "skills_top",
-      "statement": "The most requested skills are **Java** (46%), **Angular** (23%), **SQL** (15%).",
+      "statement": "The most requested skills are **Java** (41%), **SQL** (19%), **Python** (19%).",
       "confidence": "Medium",
-      "evidence_count": 26,
+      "evidence_count": 37,
       "evidence_ids": [
         "5999928661",
         "5999928602",
-        "6000759450",
-        "6000567834",
-        "6000301951",
+        "6000450672",
+        "5999906419",
         "5999906028",
-        "5999904180",
-        "5999404495",
+        "5999416543",
+        "5999249878",
         "5999249425",
-        "5999247249"
+        "5999247465",
+        "5997015107"
       ],
-      "rationale": "Skills: n=26; consistency=0.46; data quality=0.47 -> Medium."
+      "rationale": "Skills: n=37; consistency=0.41; data quality=0.48 -> Medium."
     }
   ],
   "recommendations": {
-    "title": "Software Engineer (Java/Angular)",
+    "title": "Software Engineer (Java/SQL)",
     "title_variants": [
       "Software Engineer",
       "Software Developer",
-      "Full Stack Engineer",
-      "Back End Developer",
-      "Front End Developer",
-      "Application Engineer"
+      "Software Development Engineer",
+      "Backend Engineer",
+      "Full Stack Engineer"
     ],
-    "salary_band_low": 142750.0,
-    "salary_band_high": 192400.0,
+    "salary_band_low": 125000.0,
+    "salary_band_high": 173350.0,
     "currency": "USD",
     "top_skills": [
       "Java",
-      "Angular",
       "SQL",
-      "TypeScript",
-      "React"
+      "Python",
+      "Angular",
+      ".NET"
     ],
     "rationale": "Title reflects the primary search wording; the band is the middle 50% of disclosed salaries; the skills are the most frequently requested technical skills."
   },
   "hiring_outlook": {
     "verdict": "Competitive",
-    "reason": "The market is competitive, supported by 35 active employers hiring for this role.",
+    "reason": "The market demonstrates high activity with 77 relevant postings and active recruitment from 49 employers, maintaining a competitive hiring landscape.",
     "inputs": {
-      "relevant": 55,
-      "employers": 35,
+      "relevant": 77,
+      "employers": 49,
       "stale_share": 0.0,
-      "top5_share": 0.3636,
-      "pay_disclosure_rate": 0.3091,
-      "iqr_ratio": 0.3003,
+      "top5_share": 0.2987,
+      "pay_disclosure_rate": 0.3247,
+      "iqr_ratio": 0.293,
       "rule": "many_employers"
     }
   },
@@ -396,27 +473,27 @@
       "Structured Adzuna salaries are treated as annual values; values below 500 are treated as hourly and annualised at 2,080 hours/year.",
       "Salaries parsed from descriptions are annualised (hourly x 2,080, monthly x 12, weekly x 52).",
       "Predicted salaries are excluded from the median and reported separately.",
-      "Only 47% of postings yielded skill evidence; Adzuna truncates descriptions, so skill shares cover those postings only.",
-      "Only 36% of postings match the target location string; the market scope may be wider."
+      "Only 48% of postings yielded skill evidence; Adzuna truncates descriptions, so skill shares cover those postings only.",
+      "Only 43% of postings match the target location string; the market scope may be wider."
     ],
-    "postings_fetched": 83,
-    "duplicates_removed": 7,
-    "postings_analysed": 55,
+    "postings_fetched": 113,
+    "duplicates_removed": 11,
+    "postings_analysed": 77,
     "retries_used": 0,
     "broadening": [],
     "errors": [],
-    "api_calls": 6,
-    "cache_hits": 3,
+    "api_calls": 5,
+    "cache_hits": 5,
     "model": "gemini-3.5-flash-lite",
     "fallback_model": "gemini-3.1-flash-lite",
     "prompt_version": "2026-12-12.1",
     "data_source": "Adzuna API",
-    "generated_at": "2026-12-12T07:35:29.943730+00:00",
-    "duration_seconds": 49.1
+    "generated_at": "2026-12-12T08:02:29.398590+00:00",
+    "duration_seconds": 47.15
   },
   "method": [
-    "Source: Adzuna API, retrieved 2026-12-12T07:35:29 UTC.",
-    "Window: postings up to 30 days old; query variants: Software Engineer, Software Developer, Full Stack Engineer, Back End Developer, Front End Developer, Application Engineer",
+    "Source: Adzuna API, retrieved 2026-12-12T08:02:29 UTC.",
+    "Window: postings up to 30 days old; query variants: Software Engineer, Software Developer, Software Development Engineer, Backend Engineer, Full Stack Engineer",
     "Dedupe: exact id, company+title+location fingerprint, and 5-gram description similarity (Jaccard >= 0.85).",
     "Salary: disclosed structured values plus salary strings parsed from descriptions; predicted salaries excluded; annualised to the local currency.",
     "Confidence: computed from evidence count, consistency and data quality (see app/analysis/confidence.py).",
