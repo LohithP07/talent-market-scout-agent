@@ -29,8 +29,10 @@ In Streamlit, enter `Engineer` and `Texas`, then **Build market brief**.
 - Choose **Software engineer** and **Austin metro**, then **Resume run**.
 - While it runs, narrate the route: `plan_search` → bounded `search_jobs` loop → `evaluate_results`
   → `Send` batches → `merge_analysis` → `write_brief`.
-- When the brief appears: **77 relevant postings**, **$165k** median from 25 disclosed salaries,
-  and the caveat that only 43% of postings name Austin, so demand is an upper bound.
+- When the brief appears, read the KPI tiles on screen: the relevant count, the median disclosed
+  salary and the disclosure rate. Point at the caveat that only a minority of postings name Austin,
+  so demand is an upper bound. Live counts drift between runs; the committed Texas sample is the
+  reference snapshot.
 
 ## 1:50–2:25 — Clear sample and evidence
 
