@@ -1,0 +1,26 @@
+# secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+
+# runtime
+runs/
+.cache/
+logs/
+
+# assessment document - must not be committed
+*.pdf
+
+# os
+.DS_Store
+Thumbs.db
