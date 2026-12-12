@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import os
+import sys
 import uuid
 from datetime import datetime
 
@@ -15,6 +16,13 @@ try:
             os.environ[_key] = str(st.secrets[_key])
 except Exception:
     pass
+
+# ``streamlit run app/ui.py`` puts ``app/`` on sys.path rather than the repo
+# root, so the ``app`` package is not importable. Add the repo root explicitly
+# for both ``streamlit run`` and ``python -m streamlit run``.
+_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if _ROOT not in sys.path:
+    sys.path.insert(0, _ROOT)
 
 from app.config import get_settings  # noqa: E402
 from app.formatting import format_band  # noqa: E402

@@ -112,8 +112,8 @@ Requirements: Python 3.11+ (tested on 3.15), an LLM API key, and a free
 [`docs/setup-keys.md`](docs/setup-keys.md).
 
 ```bash
-git clone <your-repo-url>
-cd talent-market-scout
+git clone https://github.com/LohithP07/talent-market-scout-agent.git
+cd talent-market-scout-agent
 
 python -m venv .venv
 # Windows:
@@ -141,7 +141,7 @@ python -m app.cli --role "Engineer" --location "Texas"
 Run the web UI:
 
 ```bash
-streamlit run app/ui.py
+python -m streamlit run app/ui.py
 ```
 
 Without keys, the agent still runs end-to-end in **deterministic fallback mode** (no LLM calls),

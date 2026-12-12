@@ -74,7 +74,7 @@ Expected: `LLM key: SET`, `Adzuna key: SET`, and an Adzuna test line with `error
 ```bash
 python -m app.cli --role "Data Analyst" --location "London"
 python -m app.cli --role "Engineer" --location "Texas"
-streamlit run app/ui.py
+python -m streamlit run app/ui.py
 ```
 
 ## 6. Generate the two sample runs
