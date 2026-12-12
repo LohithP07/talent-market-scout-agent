@@ -40,12 +40,35 @@ def _new_thread() -> str:
 
 
 def _init_state() -> None:
+    # A browser refresh creates a new Streamlit session. Recover the paused
+    # thread from the URL and the checkpointer rather than losing the run.
+    query_thread = st.query_params.get("thread")
+    if query_thread and "thread_id" not in st.session_state:
+        st.session_state.thread_id = str(query_thread)
+        try:
+            snapshot = graph.get_state({"configurable": {"thread_id": str(query_thread)}})
+            pending = None
+            for task in getattr(snapshot, "tasks", []) or []:
+                for intr in getattr(task, "interrupts", []) or []:
+                    pending = getattr(intr, "value", None)
+                    break
+                if pending:
+                    break
+            if pending:
+                st.session_state.pending = pending
+                st.session_state.phase = "awaiting_answers"
+            elif getattr(snapshot, "values", {}).get("brief"):
+                st.session_state.result = snapshot.values
+                st.session_state.phase = "done"
+        except Exception:
+            pass
     st.session_state.setdefault("thread_id", _new_thread())
     st.session_state.setdefault("phase", "idle")
     st.session_state.setdefault("pending", None)
     st.session_state.setdefault("result", None)
     st.session_state.setdefault("role_input", "Data Analyst")
     st.session_state.setdefault("location_input", "Bangalore")
+    st.query_params["thread"] = st.session_state.thread_id
 
 
 def _config() -> dict:
@@ -76,6 +99,7 @@ def _start_run(role: str, location: str, seniority: str, remote: bool) -> None:
         work_mode="remote" if remote else None,
     )
     st.session_state.thread_id = _new_thread()
+    st.query_params["thread"] = st.session_state.thread_id
     st.session_state.result = None
     st.session_state.pending = None
     with st.spinner("Searching the market and building the brief…"):
@@ -123,6 +147,7 @@ with st.sidebar:
         st.info("No LLM key: the deterministic fallback will build the brief.")
     if st.button("New run", use_container_width=True):
         st.session_state.thread_id = _new_thread()
+        st.query_params["thread"] = st.session_state.thread_id
         st.session_state.phase = "idle"
         st.session_state.pending = None
         st.session_state.result = None

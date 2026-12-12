@@ -104,7 +104,8 @@ intake ──► assess_clarity
 ## Quickstart
 
 Requirements: Python 3.11+ (tested on 3.15), an LLM API key, and a free
-[Adzuna](https://developer.adzuna.com/) key.
+[Adzuna](https://developer.adzuna.com/) key. Step-by-step key setup:
+[`docs/setup-keys.md`](docs/setup-keys.md).
 
 ```bash
 git clone <your-repo-url>
@@ -165,6 +166,12 @@ Two runs are in [`samples/`](samples/):
 | [`clear_data_analyst_bangalore`](samples/clear_data_analyst_bangalore/) | `Data Analyst, Bangalore` | Clear request → no pause → brief |
 | [`ambiguous_engineer_texas`](samples/ambiguous_engineer_texas/) | `Engineer, Texas` | Ambiguous request → 2 questions → resume → brief |
 
+Regenerate both with:
+
+```bash
+python -m scripts.run_samples
+```
+
 Each folder contains:
 
 - `request.json` — the exact input;
@@ -196,7 +203,8 @@ answers = interrupt({"questions": state["clarity"]["questions"], "request": stat
 On resume, the node re-executes from the top; because `interrupt()` is the first statement, no
 side effects are duplicated and the questions are stable. The CLI/UI call
 `graph.invoke(Command(resume=answers), config)` with the **same `thread_id`**. `MemorySaver` keeps
-the paused state.
+the paused state; the Streamlit UI stores the thread id in the URL and rebuilds the pending
+interrupt with `graph.get_state(config)` after a browser refresh.
 
 ### 2. Search planning and fetching
 
@@ -321,6 +329,10 @@ samples/
 tests/
 docs/write-up.md
 ```
+
+Submission docs: [`docs/write-up.md`](docs/write-up.md),
+[`docs/demo-script.md`](docs/demo-script.md), [`docs/interview-questions.md`](docs/interview-questions.md),
+[`docs/submission-checklist.md`](docs/submission-checklist.md), [`docs/setup-keys.md`](docs/setup-keys.md).
 
 ---
 
