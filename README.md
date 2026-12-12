@@ -306,8 +306,8 @@ pytest -q
 ```
 
 Covers salary parsing/normalization, dedupe, skill canonicalization, role/location rules, confidence
-boundaries, outlook rules, and graph paths: clear skip, ambiguous interrupt/resume, retry cap,
-zero-result handling and LLM-guided paths. **60 tests passing.**
+boundaries, outlook rules, HTML escaping in the UI, and graph paths: clear skip, ambiguous
+interrupt/resume, retry cap, zero-result handling and LLM-guided paths. **63 tests passing.**
 
 ---
 
@@ -316,7 +316,7 @@ zero-result handling and LLM-guided paths. **60 tests passing.**
 ```text
 app/
   cli.py              # interactive CLI, handles interrupts
-  ui.py               # Streamlit UI, handles the pause
+  ui.py               # Streamlit UI, Civic Green theme, handles the pause
   graph.py            # StateGraph wiring and conditional edges
   state.py            # typed, JSON-serializable state
   config.py           # settings and thresholds
@@ -338,6 +338,7 @@ app/
     outlook.py        # rule table
     stats.py          # deterministic aggregates, insights, summary
   rendering/markdown.py
+  rendering/ui_blocks.py   # HTML/CSS blocks for the Civic Green UI
 samples/
 tests/
 docs/write-up.md

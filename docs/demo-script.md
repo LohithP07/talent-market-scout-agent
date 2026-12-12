@@ -21,7 +21,7 @@ Show `app/graph.py` and the README diagram.
 
 ## 0:50–1:50 — Ambiguous run (the pause)
 
-In Streamlit, enter `Engineer` and `Texas`, then **Run agent**.
+In Streamlit, enter `Engineer` and `Texas`, then **Build market brief**.
 
 - It pauses and asks two questions: which engineering discipline, and how wide in Texas.
 - Point out: questions were generated **before** `interrupt()`, and the run resumes on the same
