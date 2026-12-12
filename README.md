@@ -332,6 +332,7 @@ docs/write-up.md
 
 Submission docs: [`docs/write-up.md`](docs/write-up.md),
 [`docs/demo-script.md`](docs/demo-script.md), [`docs/interview-questions.md`](docs/interview-questions.md),
+[`docs/code-tour.md`](docs/code-tour.md),
 [`docs/submission-checklist.md`](docs/submission-checklist.md), [`docs/setup-keys.md`](docs/setup-keys.md).
 
 ---
