@@ -15,7 +15,12 @@ import requests
 from langchain_core.tools import tool
 
 from app.config import get_settings
-from app.location import SUPPORTED_COUNTRIES, country_currency, is_supported
+from app.location import (
+    SUPPORTED_COUNTRIES,
+    country_currency,
+    is_country_level_location,
+    is_supported,
+)
 
 BASE_URL = "https://api.adzuna.com/v1/api/jobs"
 
@@ -156,14 +161,17 @@ class AdzunaClient:
         results_per_page = max(1, min(50, int(results_per_page)))
         max_days_old = max(1, min(365, int(max_days_old)))
 
+        if is_country_level_location(location, country):
+            location = ""
         params = {
             "what": query,
-            "where": location,
             "results_per_page": results_per_page,
             "max_days_old": max_days_old,
             "sort_by": "date",
             "content-type": "application/json",
         }
+        if location:
+            params["where"] = location
         if title_only:
             params["title_only"] = 1
         if distance_km:

@@ -68,6 +68,25 @@ def test_search_uses_cache_on_second_call(monkeypatch, tmp_path: Path):
     assert calls["n"] == 1
 
 
+def test_search_omits_where_for_a_country_level_location(monkeypatch, tmp_path: Path):
+    # Adzuna returns 0 for where="United Kingdom" but the country endpoint
+    # already scopes the search, so a whole-country location must omit `where`.
+    client = AdzunaClient()
+    client.cache_dir = tmp_path
+    seen: list[dict] = []
+
+    def fake_get(*args, **kwargs):
+        seen.append(dict(kwargs.get("params") or {}))
+        return FakeResponse(200, {"count": 1, "results": [_raw_posting()]})
+
+    monkeypatch.setattr(client.session, "get", fake_get)
+    client.search("DevOps Engineer", "gb", "United Kingdom")
+    client.search("DevOps Engineer", "gb", "London")
+
+    assert "where" not in seen[0]
+    assert seen[1]["where"] == "London"
+
+
 def test_search_retries_429_then_succeeds(monkeypatch, tmp_path: Path):
     client = AdzunaClient()
     client.cache_dir = tmp_path

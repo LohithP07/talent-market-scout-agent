@@ -176,6 +176,27 @@ def is_broad_location(location: str) -> bool:
     return text in _BROAD
 
 
+# Whole-country names that Adzuna's `where` filter does not resolve. The
+# country endpoint already scopes the search, so these must omit `where`.
+# Sub-national names (England, Scotland, Texas) are intentionally excluded.
+_COUNTRY_WIDE_LOCATIONS = {
+    "united kingdom": "gb", "uk": "gb", "great britain": "gb",
+    "united states": "us", "united states of america": "us", "usa": "us",
+    "u.s.": "us", "u.s.a.": "us", "america": "us",
+}
+
+
+def is_country_level_location(location: str, country: str) -> bool:
+    """True when the location names the whole country, not a place inside it."""
+    text = _clean(location)
+    code = (country or "").strip().lower()
+    if not text or not code:
+        return False
+    if text == COUNTRY_NAME.get(code, "").lower():
+        return True
+    return _COUNTRY_WIDE_LOCATIONS.get(text) == code
+
+
 def location_terms(location: str) -> list[str]:
     text = _clean(location)
     text = re.sub(

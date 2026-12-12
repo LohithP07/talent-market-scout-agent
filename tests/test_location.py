@@ -5,6 +5,7 @@ import pytest
 from app.location import (
     country_currency,
     is_broad_location,
+    is_country_level_location,
     resolve_country,
 )
 
@@ -38,3 +39,15 @@ def test_currency_and_broadness():
     assert is_broad_location("Texas") is True
     assert is_broad_location("India") is True
     assert is_broad_location("Austin") is False
+
+
+def test_country_level_location_is_distinct_from_a_place():
+    assert is_country_level_location("United Kingdom", "gb") is True
+    assert is_country_level_location("UK", "gb") is True
+    assert is_country_level_location("United States", "us") is True
+    assert is_country_level_location("USA", "us") is True
+    # Sub-national names still need their `where` filter.
+    assert is_country_level_location("England", "gb") is False
+    assert is_country_level_location("London", "gb") is False
+    assert is_country_level_location("Texas", "us") is False
+    assert is_country_level_location("", "gb") is False
