@@ -488,6 +488,21 @@ CSS = """
 [data-testid="stHeader"]{display:none;}
 [data-testid="stToolbar"]{display:none;}
 [data-testid="stDecoration"]{display:none;}
+/* The expand control lives in the header toolbar, so the header has to exist
+   when the sidebar is collapsed. It is zero-height and only the button shows. */
+[data-testid="stApp"]:has([data-testid="stSidebar"][data-collapsed="true"]) [data-testid="stHeader"]{
+  display:block;height:0;background:transparent;overflow:visible;
+}
+[data-testid="stApp"]:has([data-testid="stSidebar"][data-collapsed="true"]) [data-testid="stToolbar"]{
+  display:flex;height:0;overflow:visible;
+}
+[data-testid="stExpandSidebarButton"]{
+  position:fixed;top:14px;left:14px;width:36px;height:36px;
+  background:#fff;border:1px solid var(--border);border-radius:9px;
+  z-index:1000000;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 6px rgba(20,35,29,.08);color:var(--ink);
+}
+[data-testid="stExpandSidebarButton"]:hover{background:#F8FAF9;border-color:#B9CBC2;}
 footer{display:none;}
 [data-testid="stMainBlockContainer"]{padding:1.2rem 2.5rem 3rem;max-width:1300px;}
 [data-testid="stSidebar"]{background:#FFFFFF;border-right:1px solid var(--border);width:246px!important;min-width:246px!important;}
