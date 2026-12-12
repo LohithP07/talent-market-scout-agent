@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from app.analysis.confidence import compensation_confidence, demand_confidence, skills_confidence
 from app.analysis.outlook import compute_outlook
+from app.nodes.analysis import prepare_batches
 
 
 def _demand(**overrides):
@@ -71,3 +72,15 @@ def test_confidence_medium_and_low_boundaries():
     assert result == "Medium"
     result, _ = demand_confidence(3, 0.9)
     assert result == "Low"
+
+def test_large_posting_set_is_batched_and_capped():
+    postings = [{"id": str(i), "relevant": True} for i in range(250)]
+    result = prepare_batches({"postings": postings, "fetch_stats": {}})
+    assert len(result["batches"]) == 9
+    assert all(len(batch) <= 30 for batch in result["batches"])
+    assert result["fetch_stats"]["truncated"] is False
+
+    postings = [{"id": str(i), "relevant": True} for i in range(350)]
+    result = prepare_batches({"postings": postings, "fetch_stats": {}})
+    assert sum(len(batch) for batch in result["batches"]) == 300
+    assert result["fetch_stats"]["truncated"] is True

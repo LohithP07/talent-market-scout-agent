@@ -307,7 +307,7 @@ pytest -q
 
 Covers salary parsing/normalization, dedupe, skill canonicalization, role/location rules, confidence
 boundaries, outlook rules, and graph paths: clear skip, ambiguous interrupt/resume, retry cap,
-zero-result handling and LLM-guided paths. **59 tests passing.**
+zero-result handling and LLM-guided paths. **60 tests passing.**
 
 ---
 
