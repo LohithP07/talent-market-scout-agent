@@ -30,6 +30,10 @@ If the request is ambiguous (`Engineer, Texas`), the graph **pauses** after inta
 targeted questions, then **resumes on the same thread** with the answers in state. If the request
 is already specific, the pause is skipped.
 
+![Streamlit UI showing a finished brief](docs/ui-screenshot.png)
+
+*Live UI run; the committed files in `samples/` are point-in-time snapshots.*
+
 ---
 
 ## Architecture

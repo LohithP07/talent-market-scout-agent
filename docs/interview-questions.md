@@ -6,7 +6,7 @@ made each decision. Keep these answers short and point at the code.
 ## Likely questions
 
 **1. Walk me through the graph.**
-Ten nodes, four routing points. `intake → assess_clarity`; clear goes to `plan_search`, ambiguous
+Eleven nodes, three conditional edges. `intake → assess_clarity`; clear goes to `plan_search`, ambiguous
 goes to `clarify` (interrupt) then `plan_search`. `fetch → evaluate_results`; enough goes to
 `prepare_batches`, too few goes to `broaden` and back to `fetch`, capped at two. `prepare_batches`
 fans out with `Send` to `analyse_batch`, then `merge_analysis → write_brief`.
@@ -31,13 +31,11 @@ the deterministic version is kept. Confidence is computed, never generated.
 
 **6. How do you handle more than 200 postings?**
 Token-bounded batches (30 by default), `Send` for parallel map, `operator.add` reducer, merge in
-`merge_analysis`, `max_concurrency` to avoid rate limits. If the set exceeds `MAX_POSTINGS`, it is
-capped and the brief says so.
+`merge_analysis`. If the set exceeds `MAX_POSTINGS`, it is capped and the brief says so.
 
 **7. How do you dedupe?**
 Exact Adzuna id → company/title/location/salary fingerprint → 5-gram description similarity within
-the same employer. Counts are split by method in `run_notes`. Cross-publisher duplicates can still
-slip through; say so.
+the same employer. The total removed is reported; cross-publisher duplicates can still slip through.
 
 **8. How do you normalize pay?**
 Local currency, annual period. Structured Adzuna salaries are annual (values under 500 treated as

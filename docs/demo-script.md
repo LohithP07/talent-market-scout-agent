@@ -1,64 +1,65 @@
 # Demo walkthrough script (2–3 minutes)
 
-Record at 1080p with the CLI and the graph file open. Keep it under 3:00.
+Record at 1080p. Have three windows ready: the Streamlit app, `app/graph.py`, and the two sample
+briefs. Keep it under 3:00.
 
-## 0:00–0:15 — Problem
+## 0:00–0:20 — Problem
 
-> "A CSM gets 'Data Analyst, London' and has to answer three questions by hand: how many jobs,
-> what should we pay, and which skills should the ad lead with. This agent answers them with real
-> Adzuna postings and a traceable evidence trail."
+> "A CSM gets 'Data Analyst, London' and has to answer three questions by hand: how many jobs, what
+> should we pay, and which skills should the ad lead with. This agent answers them from real Adzuna
+> postings, with a traceable evidence trail."
 
-## 0:15–0:45 — Graph
+## 0:20–0:50 — Graph
 
 Show `app/graph.py` and the README diagram.
 
 - Eleven nodes, three conditional edges.
-- The two required decisions are explicit conditional edges: `route_clarity` and `route_results`.
-- State is a JSON-serializable `TypedDict`; Pydantic at every boundary.
+- The two required decisions are explicit edges: `route_clarity` and `route_results`.
+- State is a JSON-serializable `TypedDict`; Pydantic validates every boundary.
+- Design thesis: the model asks, searches and extracts; Python pauses, retries, computes and sets
+  confidence.
 
-## 0:45–1:30 — Ambiguous run (the pause)
+## 0:50–1:50 — Ambiguous run (the pause)
 
-Run:
-
-```bash
-python -m app.cli --role "Engineer" --location "Texas"
-```
+In Streamlit, enter `Engineer` and `Texas`, then **Run agent**.
 
 - It pauses and asks two questions: which engineering discipline, and how wide in Texas.
-- Show the questions, answer "Software engineer" and "Austin metro".
-- Point out: same `thread_id`, same process, `MemorySaver`; the run resumes at `plan_search`, it
-  does not restart.
-- Show `samples/ambiguous_engineer_texas/questions.json` afterwards.
+- Point out: questions were generated **before** `interrupt()`, and the run resumes on the same
+  `thread_id`; it does not restart.
+- Choose **Software engineer** and **Austin metro**, then **Resume run**.
+- While it runs, narrate the route: `plan_search` → bounded `search_jobs` loop → `evaluate_results`
+  → `Send` batches → `merge_analysis` → `write_brief`.
+- When the brief appears: **55 relevant postings**, **$165k** median from 17 disclosed salaries,
+  and the caveat that only 36% of postings name Austin, so demand is an upper bound.
 
-## 1:30–2:10 — The brief and the numbers
+## 1:50–2:25 — Clear sample and evidence
 
-Open `samples/.../brief.md` and `brief.json`.
+Open `samples/clear_data_analyst_london/brief.md`.
 
-- Market size vs. relevant postings analysed; duplicates removed.
-- Median and IQR are computed from **disclosed** salaries only; predicted salaries are excluded and
-  the disclosure rate is shown.
-- Every insight has a computed confidence tag and `n`.
-- Open `postings.json` and match one insight to actual posting IDs.
-- Show the hiring outlook rule and its one-line reason.
+- 57 relevant postings from 47 employers; £52k median, middle 50% £44k–£85k, n=25, 44% disclosure.
+- Power BI, SQL and Excel lead the skills; skill-evidence coverage is 28%, so the brief says so.
+- Open `brief.json` and one insight, then match its evidence count to postings in `postings.json`.
+- Confidence tags are computed in Python, never generated; the narrative is checked against a
+  whitelist of computed numbers.
 
-## 2:10–2:35 — Tradeoffs and failures
+## 2:25–2:45 — Tradeoffs and close
 
-- Adzuna descriptions are snippets → skills undercount; I report skill-evidence coverage.
+- Adzuna descriptions are snippets → skills undercount; I report coverage.
 - Postings measure demand, not supply → the outlook is a heuristic, not time-to-fill.
 - Dedupe is heuristic; counts are reported.
 - `MemorySaver` is demo-grade; production needs a durable checkpointer.
 
-## 2:35–2:45 — Close
-
-> "The design is a deterministic spine with LLM joints: the model asks, searches and extracts;
-> Python decides when to pause, when to retry, and how confident to be. That is what makes every
-> number auditable."
+> "The point is the split: the model does language, Python owns the numbers. That is what makes every
+> figure auditable."
 
 ## Pre-recording checklist
 
 - [ ] `.env` has a working LLM and Adzuna key.
 - [ ] `python -m scripts.check_setup` returns `error=None`.
 - [ ] Cache is warm for the demo query (optional; avoids rate-limit surprises).
-- [ ] Terminal font is readable at 1080p.
-- [ ] Close unrelated tabs/notifications.
-- [ ] Record the ambiguous run; keep the clear run's files for the repo.
+- [ ] Streamlit is already open on the default `Data Analyst · London` example.
+- [ ] `samples/clear_data_analyst_london/brief.md` is open in a second window.
+- [ ] Terminal/browser font is readable at 1080p.
+- [ ] Close unrelated tabs and notifications.
+- [ ] Record the ambiguous live run; the clear run is the committed sample.
+- [ ] Stop at 3:00.

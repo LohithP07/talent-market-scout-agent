@@ -32,8 +32,8 @@ Questions are generated in `assess_clarity` and stored before the pause. `clarif
 `interrupt({...})`; on resume LangGraph re-executes the node from the top, so making the interrupt the
 first statement means no LLM call is repeated and the questions cannot change. The CLI and UI resume
 with `Command(resume=answers)` on the same `thread_id`. The UI also puts the thread id in the URL and
-rebuilds the pending interrupt with `graph.get_state(config)` after a refresh. A vague answer gets one
-re-ask at most, then a documented assumption.
+rebuilds the pending interrupt with `graph.get_state(config)` after a refresh. A missing or
+open-ended answer becomes a recorded assumption rather than blocking the run.
 
 ## What it produced
 
