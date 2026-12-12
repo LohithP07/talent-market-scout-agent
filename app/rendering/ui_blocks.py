@@ -703,5 +703,83 @@ button[kind="primary"]:hover,button[kind="primaryFormSubmit"]:hover,
   .tms-latest{flex-wrap:wrap;}
 }
 [data-testid="stDownloadButton"] button{font-size:10.5px;padding:.3rem .5rem;}
+
+/* ---------- readability scale ----------
+   Sizes below are the deliberate floor for every page: meta text 11-12.5px,
+   body 13.5-15px, inputs 14.5px. !important beats Streamlit's markdown and
+   widget paragraph rules, which outrank single-class selectors. */
+.tms-appbar-name{font-size:16px!important;}
+.tms-pill{font-size:12px!important;}
+.tms-status{font-size:12px!important;}
+.tms-nav-label{font-size:11.5px!important;}
+.tms-nav-item{font-size:14px!important;}
+.tms-sample-copy b{font-size:13.5px!important;}
+.tms-sample-copy em{font-size:12px!important;}
+.tms-avatar{font-size:10.5px!important;}
+.tms-runtime-head{font-size:11.5px!important;}
+.tms-live{font-size:11px!important;}
+.tms-runtime-row{font-size:12.5px!important;}
+.tms-crumbs{font-size:13px!important;}
+.tms-eyebrow{font-size:11.5px!important;}
+.tms-lede{font-size:17px!important;}
+.tms-mini-label{font-size:11.5px!important;}
+.tms-badge{font-size:12px!important;}
+.tms-step{font-size:12.5px!important;}
+.tms-chip{font-size:11.5px!important;}
+.tms-note{font-size:12.5px!important;}
+.tms-proof-mark{font-size:10.5px!important;width:24px;height:24px;}
+.tms-proof b{font-size:13px!important;}
+.tms-proof em{font-size:12px!important;}
+.tms-card-top{font-size:11.5px!important;}
+.tms-card-title{font-size:22px!important;}
+.tms-latest-id b{font-size:15.5px!important;}
+.tms-latest-id em{font-size:12px!important;}
+.tms-latest-stats span{font-size:11px!important;}
+.tms-latest-stats b{font-size:17.5px!important;}
+.tms-latest-open{font-size:12.5px!important;}
+.tms-context-copy b{font-size:15px!important;}
+.tms-context-copy em{font-size:12px!important;}
+.tms-context-thread{font-size:12px!important;}
+.tms-q-num{font-size:11.5px!important;}
+.tms-q-num span{font-size:10.5px!important;width:18px;height:18px;}
+.tms-q-title{font-size:18.5px!important;}
+.tms-q-help{font-size:13px!important;}
+.tms-why-head{font-size:11.5px!important;}
+.tms-why-title{font-size:20px!important;}
+.tms-why-list{font-size:13.5px!important;}
+.tms-thread-label{font-size:11.5px!important;}
+.tms-thread-title{font-size:14.5px!important;}
+.tms-thread-meta{font-size:12px!important;}
+.tms-why-note{font-size:12.5px!important;}
+.tms-action-note{font-size:12.5px!important;}
+.tms-brief-title{font-size:35px!important;}
+.tms-brief-sub{font-size:13px!important;}
+.tms-summary p{font-size:15px!important;}
+.tms-kpi span{font-size:11px!important;}
+.tms-kpi b{font-size:28px!important;}
+.tms-kpi em{font-size:12px!important;}
+.tms-panel-head h3{font-size:16px!important;}
+.tms-panel-head span{font-size:11.5px!important;}
+.tms-insight-top p{font-size:13.5px!important;}
+.tms-insight-meta{font-size:11.5px!important;}
+.tms-skill-row{font-size:13px!important;}
+.tms-skill-row b{font-size:12px!important;}
+.tms-position-grid span,.tms-facts span{font-size:11px!important;}
+.tms-position-grid b{font-size:14px!important;}
+.tms-outlook p{font-size:13.5px!important;}
+.tms-runstrip{font-size:12px!important;}
+.tms-qa,.tms-assumptions{font-size:13.5px!important;}
+.tms-facts b{font-size:18.5px!important;}
+.tms-errors{font-size:12.5px!important;}
+[data-testid="stTextInput"] input{font-size:14.5px!important;}
+[data-testid="stWidgetLabel"] p{font-size:11.5px!important;}
+.st-key-remote_input [data-testid="stWidgetLabel"] p{font-size:13px!important;}
+[data-testid="stTabs"] [data-baseweb="tab"]{font-size:14px!important;}
+[data-testid="stAlert"]{font-size:14px!important;}
+[data-testid="stButtonGroup"] button{font-size:13px!important;}
+.st-key-run_agent button{font-size:14.5px!important;}
+.st-key-start_over button{font-size:13px!important;}
+.st-key-new_search button{font-size:12.5px!important;}
+.stButton>button,[data-testid="stFormSubmitButton"] button,[data-testid="stDownloadButton"] button{font-size:13.5px!important;}
 </style>
 """
