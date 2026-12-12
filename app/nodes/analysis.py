@@ -10,7 +10,7 @@ from app.analysis.skills import canonicalize_skills, extract_skills
 from app.analysis.stats import build_stats, compute_all
 from app.config import get_settings
 from app.llm import LLMOutputError, structured_call
-from app.nodes.common import error, now_iso, plan_of, request_of
+from app.nodes.common import error, is_no_llm_error, now_iso, plan_of, request_of
 from app.prompts import BATCH_SYSTEM, BRIEF_SYSTEM, batch_user, brief_user
 from app.rendering.markdown import render_brief
 from app.schemas import BatchExtraction, BriefNarrative, MarketBrief, RunNotes
@@ -79,7 +79,7 @@ def analyse_batch(state: dict) -> dict:
     except LLMOutputError as exc:
         return {
             "batch_results": [{"batch_index": batch_index, "items": _fallback_items(batch), "mode": "fallback"}],
-            "errors": [error("analyse_batch", exc, batch_index=batch_index)],
+            "errors": [] if is_no_llm_error(exc) else [error("analyse_batch", exc, batch_index=batch_index)],
         }
     except Exception as exc:
         return {
@@ -148,6 +148,8 @@ def _run_notes(state: dict, brief_as_of: str) -> dict:
         )
     if fetch_stats.get("truncated"):
         assumptions.append(f"Posting set was capped at {settings.max_postings} before analysis.")
+    if not settings.has_llm():
+        assumptions.append("LLM key not configured; deterministic extraction and templates were used.")
     if not request.seniority:
         assumptions.append("Seniority was not specified; assumed mid-level.")
 
@@ -169,7 +171,7 @@ def _run_notes(state: dict, brief_as_of: str) -> dict:
         postings_analysed=int(fetch_stats.get("relevant", 0)),
         retries_used=int(state.get("attempts", 0)),
         broadening=state.get("broadening_log", []),
-        errors=state.get("errors", []),
+        errors=_dedupe_errors(state.get("errors", [])),
         api_calls=int(state.get("api_calls", 0)),
         cache_hits=int(state.get("cache_hits", 0)),
         model=settings.llm_model,
@@ -180,6 +182,18 @@ def _run_notes(state: dict, brief_as_of: str) -> dict:
         duration_seconds=duration,
     )
     return notes.model_dump()
+
+
+def _dedupe_errors(errors: list[dict]) -> list[dict]:
+    seen: set[tuple] = set()
+    unique: list[dict] = []
+    for item in errors:
+        key = (item.get("stage"), item.get("error"))
+        if key in seen:
+            continue
+        seen.add(key)
+        unique.append(item)
+    return unique
 
 
 def _numbers(text: str) -> set[str]:

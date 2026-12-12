@@ -63,7 +63,11 @@ def render_brief(brief: dict) -> str:
         lines.append("")
         lines.append(
             "Predicted salaries are excluded from the median. "
-            f"{_pct(comp.get('disclosure_rate'))} disclosure means the band is directional."
+            + (
+                f"{_pct(comp.get('disclosure_rate'))} disclosure means the band is based on a broad sample."
+                if comp.get("n_disclosed", 0) >= 25 and comp.get("disclosure_rate", 0) >= 0.5
+                else f"{_pct(comp.get('disclosure_rate'))} disclosure means the band is directional."
+            )
         )
     else:
         lines.append(

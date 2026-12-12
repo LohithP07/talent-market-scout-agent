@@ -358,11 +358,23 @@ def build_summary(stats: dict, outlook: dict, recommendation: dict) -> str:
         f"{demand.get('median_age_days') or 0:.1f} days."
     )
     if comp.get("median") is not None:
+        disclosure = float(comp.get("disclosure_rate") or 0)
+        if int(comp.get("n_disclosed") or 0) >= 25 and disclosure >= 0.5:
+            caveat = (
+                f"{disclosure:.0%} of ads disclose pay, so the band is based on a broad sample."
+            )
+        elif disclosure >= 0.2:
+            caveat = (
+                f"only {disclosure:.0%} of ads disclose pay, so treat the band as directional."
+            )
+        else:
+            caveat = (
+                f"only {disclosure:.0%} of ads disclose pay, so treat the band as indicative."
+            )
         sentence2 = (
             f"Disclosed pay has a median of {format_money(comp['median'], currency)} "
             f"(IQR {format_band(comp.get('p25'), comp.get('p75'), currency)}) from "
-            f"{comp.get('n_disclosed', 0)} postings, but only {float(comp.get('disclosure_rate') or 0):.0%} "
-            "of ads disclose pay, so treat the band as directional."
+            f"{comp.get('n_disclosed', 0)} postings; {caveat}"
         )
     else:
         sentence2 = (

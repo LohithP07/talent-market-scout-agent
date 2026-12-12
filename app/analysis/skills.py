@@ -112,6 +112,24 @@ DOMAIN_SKILLS = {
     "Financial Analysis",
 }
 
+# Tie-breaker for equally requested skills: lead with the most differentiating
+# technical skills rather than generic spreadsheet tools.
+SKILL_PRIORITY = {
+    skill: index
+    for index, skill in enumerate(
+        [
+            "SQL", "Python", "Power BI", "Tableau", "Looker", "dbt", "Snowflake",
+            "Databricks", "Spark", "Airflow", "Kafka", "AWS", "Azure", "GCP",
+            "Docker", "Kubernetes", "Terraform", "Java", "JavaScript", "TypeScript",
+            "React", "Node.js", "Go", "C++", "C#", ".NET", "R", "Statistics",
+            "Machine Learning", "NLP", "PyTorch", "TensorFlow", "scikit-learn",
+            "Pandas", "NumPy", "Excel", "SAS", "SPSS", "MATLAB", "ETL",
+            "Data Warehousing", "PostgreSQL", "MySQL", "MongoDB", "Salesforce",
+            "SAP", "Agile", "Jira", "Git", "Linux",
+        ]
+    )
+}
+
 _ALIAS_TO_CANONICAL: dict[str, str] = {}
 for canonical, aliases in SKILL_ALIASES.items():
     for alias in aliases:
@@ -186,7 +204,7 @@ def count_skills(postings: list[dict]) -> tuple[list[dict], float]:
         }
         for skill, count in counts.items()
     ]
-    stats.sort(key=lambda item: (-item["count"], item["skill"]))
+    stats.sort(key=lambda item: (-item["count"], SKILL_PRIORITY.get(item["skill"], 999), item["skill"]))
     return stats, round(described / total, 4)
 
 

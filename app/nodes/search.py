@@ -9,7 +9,7 @@ from app.analysis.relevance import apply_relevance
 from app.config import get_settings
 from app.llm import LLMOutputError, structured_call, tool_call
 from app.location import SUPPORTED_COUNTRIES, resolve_country
-from app.nodes.common import error, plan_of, request_of
+from app.nodes.common import error, is_no_llm_error, plan_of, request_of
 from app.prompts import FETCH_SYSTEM, PLAN_SYSTEM, fetch_user, plan_user
 from app.schemas import SearchPlan
 from app.tools.adzuna import search_jobs
@@ -88,7 +88,10 @@ def plan_search(state: dict) -> dict:
         )
     except LLMOutputError as exc:
         plan = _fallback_plan(request, clarification)
-        errors.append(error("plan_search", exc))
+        if not is_no_llm_error(exc):
+            errors.append(error("plan_search", exc))
+        else:
+            plan.notes = (plan.notes + " No LLM key; deterministic plan used.").strip()
 
     resolved = resolve_country(request.location, request.country)
     if not plan.country or plan.country.lower() not in SUPPORTED_COUNTRIES:
@@ -217,7 +220,8 @@ def fetch(state: dict) -> dict:
         try:
             ai = tool_call(messages, [search_jobs])
         except LLMOutputError as exc:
-            errors.append(error("fetch_llm", exc))
+            if not is_no_llm_error(exc):
+                errors.append(error("fetch_llm", exc))
             break
         except Exception as exc:
             errors.append(error("fetch_llm", exc))

@@ -28,3 +28,7 @@ def error(stage: str, exc: Exception | str, **extra) -> dict:
         "at": now_iso(),
         **extra,
     }
+
+
+def is_no_llm_error(exc: Exception | str) -> bool:
+    return "No LLM API key" in str(exc)

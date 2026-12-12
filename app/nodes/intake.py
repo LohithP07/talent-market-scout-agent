@@ -11,7 +11,7 @@ from app.location import (
     is_broad_location,
     resolve_country,
 )
-from app.nodes.common import error, now_iso, request_of
+from app.nodes.common import error, is_no_llm_error, now_iso, request_of
 from app.prompts import CLARITY_SYSTEM, clarity_user
 from app.schemas import ClarificationRecord, ClarityAssessment, HiringRequest, Question, QuestionAnswer
 
@@ -161,10 +161,16 @@ def assess_clarity(state: dict) -> dict:
         assessment = ClarityAssessment(
             needs_clarification=False,
             questions=[],
-            assumptions=assumptions,
+            assumptions=assumptions + (
+                ["LLM key not configured; deterministic clarity rules used."]
+                if is_no_llm_error(exc) else []
+            ),
             reason="No material ambiguity detected; proceeding.",
         )
-        return {"clarity": assessment.model_dump(), "errors": [error("assess_clarity", exc)]}
+        result: dict = {"clarity": assessment.model_dump()}
+        if not is_no_llm_error(exc):
+            result["errors"] = [error("assess_clarity", exc)]
+        return result
 
     assessment.questions = assessment.questions[:3]
     if assessment.needs_clarification and not assessment.questions:
