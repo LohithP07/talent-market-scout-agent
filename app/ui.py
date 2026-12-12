@@ -11,7 +11,7 @@ from langgraph.types import Command
 
 # Streamlit Cloud keeps secrets in st.secrets; local runs use .env.
 try:
-    for _key in ("OPENAI_API_KEY", "ANTHROPIC_API_KEY", "GOOGLE_API_KEY", "ADZUNA_APP_ID", "ADZUNA_APP_KEY"):
+    for _key in ("OPENAI_API_KEY", "ANTHROPIC_API_KEY", "GOOGLE_API_KEY", "NVIDIA_API_KEY", "ADZUNA_APP_ID", "ADZUNA_APP_KEY"):
         if _key in st.secrets and not os.getenv(_key):
             os.environ[_key] = str(st.secrets[_key])
 except Exception:

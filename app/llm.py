@@ -15,7 +15,11 @@ _KEY_ENV = {
     "openai": "OPENAI_API_KEY",
     "anthropic": "ANTHROPIC_API_KEY",
     "google_genai": "GOOGLE_API_KEY",
+    "nvidia": "NVIDIA_API_KEY",
 }
+
+# NVIDIA NIM is OpenAI-compatible; ChatOpenAI talks to it without another SDK.
+_NVIDIA_BASE_URL = "https://integrate.api.nvidia.com/v1"
 
 
 class LLMOutputError(RuntimeError):
@@ -26,6 +30,8 @@ def _provider() -> str:
     provider = get_settings().llm_provider.lower()
     if provider in {"google", "gemini"}:
         return "google_genai"
+    if provider in {"nvidia", "nemotron"}:
+        return "nvidia"
     return provider
 
 
@@ -45,15 +51,25 @@ def get_llm(model: str | None = None, temperature: float = 0.0):
     settings = get_settings()
     _export_provider_key()
     name = model or settings.llm_model
+    provider = _provider()
+    if provider == "nvidia":
+        from langchain_openai import ChatOpenAI
+
+        return ChatOpenAI(
+            model=name,
+            api_key=settings.llm_key,
+            base_url=settings.llm_base_url or _NVIDIA_BASE_URL,
+            temperature=temperature,
+        )
     kwargs: dict = {}
     # Gemini 3.x flash-lite uses fixed sampling defaults and warns if a
     # temperature is supplied; omit it for Google so demo output stays clean.
-    if _provider() != "google_genai":
+    if provider != "google_genai":
         kwargs["temperature"] = temperature
-    if settings.llm_base_url and _provider() == "openai":
+    if settings.llm_base_url and provider == "openai":
         kwargs["base_url"] = settings.llm_base_url
     return init_chat_model(
-        f"{_provider()}:{name}",
+        f"{provider}:{name}",
         **kwargs,
     )
 

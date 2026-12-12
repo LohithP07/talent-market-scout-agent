@@ -50,6 +50,24 @@ LLM_FALLBACK_MODEL=claude-3-5-sonnet-latest
 ANTHROPIC_API_KEY=sk-ant-...
 ```
 
+### Option D — NVIDIA Nemotron (OpenAI-compatible NIM)
+
+1. Open <https://build.nvidia.com> and pick a Nemotron model.
+2. Click **Get API Key**; the key starts with `nvapi-`.
+
+```dotenv
+LLM_PROVIDER=nvidia
+LLM_MODEL=nvidia/nemotron-3-super-120b-a12b
+LLM_FALLBACK_MODEL=nvidia/nemotron-3-super-120b-a12b
+NVIDIA_API_KEY=nvapi-...
+```
+
+NVIDIA NIM exposes an OpenAI-compatible API at
+`https://integrate.api.nvidia.com/v1`, so no extra package is needed. Confirm the exact
+model ID against `GET /v1/models` on your account. The agent needs tool calling, so pick a
+Nemotron instruct model that supports function calling (`nemotron-3-super`, `nemotron-3-ultra`).
+An API key is read from `NVIDIA_API_KEY`; also set `LLM_PROVIDER=nvidia`.
+
 ## 3. Fill `.env`
 
 ```dotenv

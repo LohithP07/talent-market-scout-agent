@@ -23,6 +23,7 @@ class Settings(BaseSettings):
     openai_api_key: str | None = None
     anthropic_api_key: str | None = None
     google_api_key: str | None = None
+    nvidia_api_key: str | None = None
 
     # Jobs data
     adzuna_app_id: str | None = None
@@ -54,6 +55,8 @@ class Settings(BaseSettings):
             return self.google_api_key
         if provider == "anthropic":
             return self.anthropic_api_key
+        if provider in {"nvidia", "nemotron"}:
+            return self.nvidia_api_key
         return self.openai_api_key
 
     def has_llm(self) -> bool:

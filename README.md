@@ -151,9 +151,9 @@ which is useful for testing the graph and the pause. Real briefs need Adzuna and
 
 | Variable | Purpose |
 |---|---|
-| `LLM_PROVIDER` | `openai`, `anthropic` or `google` |
-| `LLM_MODEL` | e.g. `gemini-3.5-flash-lite`, `gpt-4o-mini`, `claude-3-5-haiku-latest` |
-| `OPENAI_API_KEY` / `ANTHROPIC_API_KEY` / `GOOGLE_API_KEY` | Provider key |
+| `LLM_PROVIDER` | `openai`, `anthropic`, `google` or `nvidia` |
+| `LLM_MODEL` | e.g. `gemini-3.5-flash-lite`, `gpt-4o-mini`, `claude-3-5-haiku-latest`, `nvidia/nemotron-3-super-120b-a12b` |
+| `OPENAI_API_KEY` / `ANTHROPIC_API_KEY` / `GOOGLE_API_KEY` / `NVIDIA_API_KEY` | Provider key |
 | `ADZUNA_APP_ID`, `ADZUNA_APP_KEY` | Free Adzuna credentials |
 | `MAX_RELEVANT_TARGET` | Relevant-posting target (default 50) |
 | `MAX_SEARCH_ATTEMPTS` | Broadening cap (default 2) |
