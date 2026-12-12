@@ -6,7 +6,7 @@
 - [x] `.env` is not tracked; only `.env.example` is committed.
 - [x] No assessment PDF in the repo; `*.pdf` is ignored.
 - [x] No real keys in the working tree (`git grep` only finds placeholders).
-- [x] `pytest -q` passes in a clean clone: **63 tests**.
+- [x] `pytest -q` passes in a clean clone: **64 tests**.
 - [x] `python -m scripts.check_setup` returns `error=None`.
 - [x] Both sample folders exist and are committed:
   - `samples/clear_data_analyst_london/`

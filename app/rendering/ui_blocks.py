@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import html
 import re
-from datetime import datetime
 
 from app.analysis.skills import visible_skills
 from app.formatting import format_band, format_money
@@ -61,22 +60,6 @@ def pct(value: float | None) -> str:
     return f"{(value or 0) * 100:.0f}%"
 
 
-def _date_label(value: str | None) -> str:
-    text = (value or "").replace("Z", "+00:00")
-    try:
-        return datetime.fromisoformat(text).strftime("%d %b %Y")
-    except ValueError:
-        return "12 Dec 2026"
-
-
-def _time_label(value: str | None) -> str:
-    text = (value or "").replace("Z", "+00:00")
-    try:
-        return datetime.fromisoformat(text).strftime("%H:%M")
-    except ValueError:
-        return "—"
-
-
 def initials(role: str) -> str:
     words = [word for word in (role or "").split() if word]
     return "".join(word[0] for word in words[:2]).upper() or "TM"
@@ -87,59 +70,61 @@ def initials(role: str) -> str:
 # ---------------------------------------------------------------------------
 
 
-def sidebar_html(*, llm_ok: bool, adzuna_ok: bool, snapshot: str) -> str:
+def appbar_html() -> str:
+    return f"""
+<div class="tms-appbar">
+  <span class="tms-mark">{_MARK}</span>
+  <span class="tms-appbar-name">Talent Market Scout</span>
+  <span class="tms-pill"><i></i>Live Adzuna data</span>
+</div>
+"""
+
+
+def sidebar_html(*, llm_ok: bool, adzuna_ok: bool) -> str:
     llm_class = "ok" if llm_ok else "warn"
     adzuna_class = "ok" if adzuna_ok else "warn"
     llm_text = "LLM connected" if llm_ok else "LLM fallback mode"
     adzuna_text = "Adzuna connected" if adzuna_ok else "Adzuna key missing"
     return f"""
 <div class="tms-sidebar">
-  <div class="tms-brand"><span class="tms-mark">{_MARK}</span><span>Talent Market Scout</span></div>
   <div class="tms-nav-label">Workspace</div>
   <div class="tms-nav">
     <span class="tms-nav-item active">{_SEARCH_ICON}Search</span>
     <a class="tms-nav-item" href="{SAMPLES_URL}" target="_blank" rel="noreferrer">{_GRID_ICON}Samples</a>
     <a class="tms-nav-item" href="{METHOD_URL}" target="_blank" rel="noreferrer">{_DOC_ICON}Method</a>
   </div>
-  <div class="tms-nav-label tms-nav-label-gap">Sample briefs</div>
+  <div class="tms-nav-label tms-nav-label-gap">Recent</div>
   <a class="tms-sample" href="{SAMPLE_LONDON_URL}" target="_blank" rel="noreferrer">
-    <span class="tms-avatar">DA</span>
-    <span class="tms-sample-copy"><b>Data Analyst</b><em>London · 12 Dec</em></span>
+    <span class="tms-avatar">D</span>
+    <span class="tms-sample-copy"><b>Data Analyst · London</b><em>Brief · 12 Dec</em></span>
   </a>
   <a class="tms-sample" href="{SAMPLE_TEXAS_URL}" target="_blank" rel="noreferrer">
-    <span class="tms-avatar amber">EN</span>
-    <span class="tms-sample-copy"><b>Engineer</b><em>Texas · Paused</em></span>
+    <span class="tms-avatar amber">E</span>
+    <span class="tms-sample-copy"><b>Engineer · Texas</b><em>Paused · 12 Dec</em></span>
   </a>
   <div class="tms-runtime">
     <div class="tms-runtime-head"><span>Runtime</span><span class="tms-live"><i></i>Live</span></div>
     <div class="tms-runtime-row"><span class="tms-dot {llm_class}"></span>{llm_text}</div>
     <div class="tms-runtime-row"><span class="tms-dot {adzuna_class}"></span>{adzuna_text}</div>
-    <div class="tms-runtime-foot">Snapshot · {esc(snapshot)}</div>
   </div>
 </div>
 """
 
 
 # ---------------------------------------------------------------------------
-# Top bar
+# Page header
 # ---------------------------------------------------------------------------
 
 
-def crumbs_html(parts: list[str]) -> str:
+def pagebar_html(parts: list[str], status: str = "") -> str:
     spans = []
     for index, part in enumerate(parts):
         if index < len(parts) - 1:
             spans.append(f"<span>{esc(part)}</span><span class='tms-sep'>/</span>")
         else:
             spans.append(f"<b>{esc(part)}</b>")
-    return f"<div class='tms-crumbs'>{''.join(spans)}</div>"
-
-
-def live_meta_html(snapshot: str, note: str = "Live Adzuna data") -> str:
-    return (
-        f"<div class='tms-topmeta'><span class='tms-pill'><i></i>{esc(note)}</span>"
-        f"<span class='tms-snap'>Snapshot · {esc(snapshot)}</span></div>"
-    )
+    status_markup = f"<div class='tms-status'>{esc(status)}</div>" if status else ""
+    return f"<div class='tms-pagebar'><div class='tms-crumbs'>{''.join(spans)}</div>{status_markup}</div>"
 
 
 # ---------------------------------------------------------------------------
@@ -265,14 +250,6 @@ def brief_head_html(brief: dict, thread: str) -> str:
   <div class="tms-brief-sub">Adzuna · {esc(country)} · Thread {esc(thread)}</div>
 </div>
 """
-
-
-def brief_meta_html(brief: dict) -> str:
-    generated = (brief.get("run_notes") or {}).get("generated_at") or brief.get("as_of")
-    return (
-        f"<div class='tms-topmeta'><span class='tms-badge forest'>Completed</span>"
-        f"<span class='tms-snap'>{_date_label(generated)} · {_time_label(generated)}</span></div>"
-    )
 
 
 def _select_insights(insights: list[dict], limit: int = 4) -> list[dict]:
@@ -485,36 +462,28 @@ CSS = """
   --bg:#F4F7F5; --surface:#FFFFFF; --border:#DDE5E1; --tint:#E8F0EC; --line:#ECF1EE;
 }
 [data-testid="stAppViewContainer"]{background:var(--bg);}
-[data-testid="stHeader"]{display:none;}
-[data-testid="stToolbar"]{display:none;}
+[data-testid="stHeader"],
+[data-testid="stToolbar"],
 [data-testid="stDecoration"]{display:none;}
-/* The expand control lives in the header toolbar, so the header has to exist
-   when the sidebar is collapsed. It is zero-height and only the button shows. */
-[data-testid="stApp"]:has([data-testid="stSidebar"][data-collapsed="true"]) [data-testid="stHeader"]{
-  display:block;height:0;background:transparent;overflow:visible;
-}
-[data-testid="stApp"]:has([data-testid="stSidebar"][data-collapsed="true"]) [data-testid="stToolbar"]{
-  display:flex;height:0;overflow:visible;
-}
-[data-testid="stExpandSidebarButton"]{
-  position:fixed;top:14px;left:14px;width:36px;height:36px;
-  background:#fff;border:1px solid var(--border);border-radius:9px;
-  z-index:1000000;display:flex;align-items:center;justify-content:center;
-  box-shadow:0 2px 6px rgba(20,35,29,.08);color:var(--ink);
-}
-[data-testid="stExpandSidebarButton"]:hover{background:#F8FAF9;border-color:#B9CBC2;}
+/* The sidebar is a fixed part of the layout: no collapse or expand controls. */
+[data-testid="stSidebarCollapseButton"],
+[data-testid="stExpandSidebarButton"],
+[data-testid="stSidebarHeader"]{display:none!important;}
 footer{display:none;}
-[data-testid="stMainBlockContainer"]{padding:1.2rem 2.5rem 3rem;max-width:1300px;}
+[data-testid="stMainBlockContainer"]{padding:53px 2.5rem 3rem;max-width:1300px;}
 [data-testid="stSidebar"]{background:#FFFFFF;border-right:1px solid var(--border);width:246px!important;min-width:246px!important;}
-[data-testid="stSidebarUserContent"]{padding:.9rem 1.15rem 1.1rem;}
+[data-testid="stSidebarUserContent"]{padding:72px 1.15rem 1.1rem;}
 [data-testid="stSidebarUserContent"] [data-testid="stVerticalBlock"]{width:100%;}
-[data-testid="stSidebarHeader"]{padding:.5rem .9rem 0;height:auto;}
 [data-testid="stMainBlockContainer"] [data-testid="stVerticalBlock"]{gap:.58rem;}
 
+/* ---------- app bar ---------- */
+.tms-appbar{position:fixed;top:0;left:0;right:0;height:54px;display:flex;align-items:center;gap:9px;padding:0 20px 0 38px;background:#fff;border-bottom:1px solid var(--border);z-index:1000001;}
+.tms-appbar-name{font-size:14px;font-weight:800;letter-spacing:-.25px;color:var(--ink);white-space:nowrap;}
+.tms-appbar .tms-pill{margin-left:5px;}
+
 /* ---------- sidebar ---------- */
-.tms-sidebar{display:flex;flex-direction:column;width:100%;min-height:calc(100vh - 4.2rem);}
-.tms-brand{display:flex;align-items:center;gap:9px;padding:4px 0 20px;font-size:13.5px;font-weight:800;letter-spacing:-.2px;color:var(--ink);white-space:nowrap;}
-.tms-mark{width:26px;height:26px;border-radius:7px;background:var(--forest);display:flex;align-items:center;justify-content:center;flex:none;}
+.tms-sidebar{display:flex;flex-direction:column;width:100%;min-height:calc(100vh - 6.4rem);}
+.tms-mark{width:24px;height:24px;border-radius:7px;background:var(--forest);display:flex;align-items:center;justify-content:center;flex:none;}
 .tms-nav-label{font-size:9.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);padding:0 0 7px 2px;}
 .tms-nav-label-gap{margin-top:22px;}
 .tms-nav{display:flex;flex-direction:column;gap:1px;}
@@ -536,16 +505,18 @@ footer{display:none;}
 .tms-runtime-row{display:flex;align-items:center;gap:6px;margin-top:7px;font-size:11.5px;color:#4D6056;}
 .tms-dot{width:5px;height:5px;border-radius:50%;background:var(--forest);flex:none;}
 .tms-dot.warn{background:var(--amber);}
-.tms-runtime-foot{margin-top:9px;padding-top:8px;border-top:1px solid var(--line);font-size:10px;color:var(--soft);}
 
 /* ---------- shared ---------- */
 .tms-crumbs{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--soft);}
 .tms-crumbs b{color:var(--ink);font-weight:700;}
 .tms-sep{color:#C4D0CA;}
-.tms-topmeta{display:flex;align-items:center;justify-content:flex-end;gap:10px;}
+.tms-pagebar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:18px;}
+/* Streamlit measures a lone HTML line at ~2px; pin the row so the gap below holds. */
+[data-testid="stElementContainer"]:has(.tms-pagebar),
+[data-testid="stElementContainer"]:has(.tms-pagebar) [data-testid="stMarkdown"]{height:18px!important;}
+.tms-status{font-size:10.5px;color:var(--soft);font-weight:600;text-align:right;white-space:nowrap;}
 .tms-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;background:var(--tint);color:var(--forest-deep);font-size:10.5px;font-weight:700;}
 .tms-pill i{width:5px;height:5px;border-radius:50%;background:var(--forest);display:block;}
-.tms-snap{font-size:10.5px;color:var(--soft);font-weight:600;}
 .tms-eyebrow{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--forest);}
 .tms-eyebrow i{width:18px;height:2px;background:var(--forest);display:block;flex:none;}
 .tms-h1{font-size:clamp(28px,2.9vw,42px);line-height:1.08;letter-spacing:-.035em;font-weight:800;color:var(--ink);margin-top:13px;}
@@ -704,8 +675,8 @@ button[kind="primary"]:hover,button[kind="primaryFormSubmit"]:hover,
 [data-testid="stAlert"]{border-radius:9px;font-size:12px;}
 [data-testid="stDataFrame"]{border:1px solid var(--border);border-radius:10px;overflow:hidden;}
 
-.st-key-new_search{display:flex;justify-content:flex-end;}
-.st-key-new_search button{background:transparent;border:1px solid var(--border);font-size:11px;padding:.3rem .65rem;color:var(--muted);}
+.st-key-new_search{position:fixed;top:9px;right:20px;z-index:1000002;display:flex;width:auto;}
+.st-key-new_search button{background:#fff;border:1px solid var(--border);font-size:11px;padding:.32rem .7rem;color:var(--muted);box-shadow:none;}
 [data-testid="stButtonGroup"]{gap:6px;}
 [data-testid="stButtonGroup"] button{font-size:10.5px;font-weight:700;padding:.22rem .55rem;border-radius:999px;border:1px solid var(--border);background:#fff;color:#3F5049;min-height:0;}
 [data-testid="stButtonGroup"] button:hover{border-color:#B9CBC2;background:#F8FAF9;color:#3F5049;}
@@ -717,8 +688,7 @@ button[kind="primary"]:hover,button[kind="primaryFormSubmit"]:hover,
 .st-key-start_over button{font-size:11.5px;}
 
 @media (max-width:1300px){
-  .tms-snap{display:none;}
-  [data-testid="stMainBlockContainer"]{padding:1.2rem 1.7rem 2.6rem;}
+  [data-testid="stMainBlockContainer"]{padding:53px 1.7rem 2.6rem;}
 }
 @media (max-width:1150px){
   .tms-latest-copy{display:none;}

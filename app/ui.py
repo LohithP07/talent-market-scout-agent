@@ -22,18 +22,17 @@ from app.graph import build_graph  # noqa: E402
 from app.rendering.markdown import render_brief  # noqa: E402
 from app.rendering.ui_blocks import (  # noqa: E402
     CSS,
+    appbar_html,
     brief_body_html,
     brief_head_html,
-    brief_meta_html,
     clarify_context_html,
     clarify_head_html,
-    crumbs_html,
     error_panel_html,
     evidence_intro_html,
     intake_card_head_html,
     intake_hero_html,
     latest_brief_html,
-    live_meta_html,
+    pagebar_html,
     question_head_html,
     run_notes_html,
     sidebar_html,
@@ -77,6 +76,10 @@ def _html(markup: str) -> None:
 
 def _today() -> str:
     return datetime.now().strftime("%d %b %Y")
+
+
+def _today_short() -> str:
+    return datetime.now().strftime("%d %b")
 
 
 def _init_state() -> None:
@@ -174,17 +177,16 @@ def _apply_example() -> None:
         st.session_state.role_input, st.session_state.location_input = _EXAMPLES[choice]
 
 
-def _topbar(parts: list[str], *, note: str = "Live Adzuna data", brief: dict | None = None) -> None:
-    left, middle, right = st.columns([2.35, 1.5, 1.0], vertical_alignment="center")
-    with left:
-        _html(crumbs_html(parts))
-    with middle:
-        meta = brief_meta_html(brief) if brief else live_meta_html(_today(), note)
-        _html(meta)
-    with right:
-        if st.button("New search", key="new_search", width="content"):
-            _reset()
-            st.rerun()
+def _short_date(value: str | None) -> str:
+    text = (value or "").replace("Z", "+00:00")
+    try:
+        return datetime.fromisoformat(text).strftime("%d %b")
+    except ValueError:
+        return "today"
+
+
+def _topbar(parts: list[str], *, status: str = "") -> None:
+    _html(pagebar_html(parts, status))
 
 
 def _postings_table(postings: list[dict], currency: str) -> None:
@@ -227,13 +229,17 @@ def _postings_table(postings: list[dict], currency: str) -> None:
 _init_state()
 
 _html(CSS)
+_html(appbar_html())
+
+if st.button("New search", key="new_search", width="content"):
+    _reset()
+    st.rerun()
 
 with st.sidebar:
     _html(
         sidebar_html(
             llm_ok=settings.has_llm(),
             adzuna_ok=settings.has_adzuna(),
-            snapshot=_today(),
         )
     )
 
@@ -298,7 +304,11 @@ elif phase == "awaiting_answers" and st.session_state.pending:
     questions = payload.get("questions") or []
     thread = st.session_state.thread_id.replace("ui-", "")
 
-    _topbar(["Workspace", "Search", "Clarify"])
+    subject = " · ".join(part for part in (role, location) if part)
+    _topbar(
+        ["Search", subject] if subject else ["Workspace", "Search"],
+        status=f"Draft saved · {_today_short()}",
+    )
     _html(clarify_head_html())
     _html(clarify_context_html(role, location, len(questions), thread))
 
@@ -379,9 +389,12 @@ elif phase == "awaiting_answers" and st.session_state.pending:
 
 elif phase == "done" and brief:
     thread = st.session_state.thread_id.replace("ui-", "")
+    brief_subject = " · ".join(
+        part for part in (brief.get("role", ""), brief.get("location", "")) if part
+    )
     _topbar(
-        ["Workspace", "Briefs", f"{brief.get('role', '')} · {brief.get('location', '')}"],
-        brief=brief,
+        ["Workspace", "Briefs", brief_subject] if brief_subject else ["Workspace", "Briefs"],
+        status=f"Completed brief · {_short_date(brief.get('as_of'))}",
     )
 
     title_col, md_col, json_col = st.columns([3.4, 0.62, 0.62], vertical_alignment="bottom")
@@ -420,7 +433,7 @@ elif phase == "done" and brief:
             st.json(brief.get("run_notes", {}))
 
 elif phase == "error":
-    _topbar(["Workspace", "Run"])
+    _topbar(["Workspace", "Run"], status=f"Run stopped · {_today()}")
     errors = (st.session_state.result or {}).get("errors") or []
     detail = errors[0].get("error", "Unknown error") if errors else "Unknown error"
     _html(
