@@ -49,6 +49,9 @@ of postings named Austin, it labels demand an upper bound rather than a local co
   when coverage is low.
 - **Salaries are often predicted.** `salary_is_predicted` values are excluded from the median and
   reported separately; disclosure below 10% forces **Low** confidence.
+- **Live snapshots drift.** Adzuna inventory changes daily, so a median built from 25–35 disclosed
+  salaries moves when a few ads enter or leave. Every brief is stamped `as_of` and ships its posting
+  IDs, and confidence falls when disclosure or skill coverage is thin.
 - **Postings measure demand, not supply.** The outlook is a demand-side heuristic, not a validated
   time-to-fill model.
 - **Dedupe is heuristic.** Cross-publisher duplicates can remain and same-title roles at one employer
