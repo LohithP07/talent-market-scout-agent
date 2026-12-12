@@ -28,12 +28,12 @@ def test_provider_aliases(monkeypatch):
 
 def test_get_llm_nvidia_targets_nim(monkeypatch):
     monkeypatch.setenv("LLM_PROVIDER", "nvidia")
-    monkeypatch.setenv("LLM_MODEL", "nvidia/nemotron-3-super-120b-a12b")
+    monkeypatch.setenv("LLM_MODEL", "nvidia/nemotron-3.5-lightning-30b-a3b")
     monkeypatch.setenv("NVIDIA_API_KEY", "nvapi-test")
     get_settings.cache_clear()
     try:
         llm = llm_module.get_llm()
-        assert llm.model_name == "nvidia/nemotron-3-super-120b-a12b"
+        assert llm.model_name == "nvidia/nemotron-3.5-lightning-30b-a3b"
         assert str(llm.openai_api_base) == "https://integrate.api.nvidia.com/v1"
         assert llm.temperature == 0.0
     finally:

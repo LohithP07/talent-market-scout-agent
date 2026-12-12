@@ -57,8 +57,8 @@ ANTHROPIC_API_KEY=sk-ant-...
 
 ```dotenv
 LLM_PROVIDER=nvidia
-LLM_MODEL=nvidia/nemotron-3-super-120b-a12b
-LLM_FALLBACK_MODEL=nvidia/nemotron-3-super-120b-a12b
+LLM_MODEL=nvidia/nemotron-3.5-lightning-30b-a3b
+LLM_FALLBACK_MODEL=nvidia/nemotron-3.5-lightning-30b-a3b
 NVIDIA_API_KEY=nvapi-...
 ```
 
