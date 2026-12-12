@@ -19,11 +19,18 @@ Ask only about fields whose answer changes what we search:
 Do NOT ask about optional details such as seniority or currency unless they
 change the search. Assume and record those instead.
 
+Worked example: role="Data Analyst", location="London" is fully searchable.
+Tech stack, seniority and industry are optional refinements, so
+needs_clarification=false. Only ask when the answer changes which postings we
+fetch: the role family, the country/market, or the location scope.
+
 Rules for questions:
 - 1 to 3 questions maximum; 2 is usually right.
 - Every question must be answerable with 2-5 concrete options plus "Other".
 - Never ask "tell me more".
 - If the request is searchable, set needs_clarification=false and questions=[].
+- Use field names role, location, country or location_scope. Any other field
+  will be discarded by the caller.
 
 Return a ClarityAssessment. `reason` is one sentence. `assumptions` lists the
 defaults you would use if the user does not answer (e.g. "Seniority not
@@ -58,7 +65,8 @@ Requirements:
   (default 30).
 - relevance_terms: 3-8 lowercase terms that should appear in a relevant posting.
 - exclude_terms: lowercase terms that disqualify a posting (e.g. civil,
-  mechanical, structural for a software engineering request).
+  mechanical, structural for a software engineering request; data protection,
+  market data, policy analyst for a data analyst request).
 - title_only: true for precise title matching; false only when broadening.
 - notes: one sentence on the plan.
 
@@ -145,6 +153,8 @@ Use ONLY the numbers in the supplied statistics. Do not invent, round
 inaccurately, or add external market knowledge. If the evidence is thin, say so
 plainly. The summary must be 2-3 sentences. Every insight must be specific and
 carry the supplied confidence tag and evidence count; do not change those.
+Do not characterise sample breadth (broad, strong, robust, reliable); state the
+number and let the deterministic caveat handle it.
 
 Return a BriefNarrative with:
 - summary: 2-3 sentences answering "how competitive is this role, what should we

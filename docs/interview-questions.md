@@ -46,12 +46,12 @@ salaries are excluded from the median and reported separately; disclosure rate i
 
 **9. Why not a single ReAct agent?**
 The rubric asks for routing decisions in the graph. A single agent hides the pause, the retry cap
-and the evidence path. The ten-node graph is testable and explainable; the tool loop is bounded
+and the evidence path. The eleven-node graph is testable and explainable; the tool loop is bounded
 inside `fetch`.
 
 **10. What is the biggest weakness?**
 Postings measure demand, not supply. The outlook is a demand-side heuristic, not a validated
-time-to-fill model. Adzuna snippets also undercount skills; I report description coverage and cap
+time-to-fill model. Adzuna snippets also undercount skills; I report skill-evidence coverage and cap
 confidence. `MemorySaver` is demo-grade.
 
 **11. How would you scale to 100 CSMs?**
@@ -80,14 +80,14 @@ checkpointer, a real skill taxonomy (ESCO/O*NET), time-series demand, and CSM fe
 
 | Input | Expected behavior |
 |---|---|
-| `Data Analyst, Bangalore` | No pause; brief |
+| `Data Analyst, London` | No pause; brief |
 | `Engineer, Texas` | 2 questions; resume; brief |
 | `Registered Nurse, Manchester` | No pause; GBP; skills |
 | `Warehouse Associate, Dallas` | No pause; hourly pay parsing |
 | `DevOps Engineer, Singapore` | No pause; SGD |
 | `Content Writer, Remote` | Country question; no crash |
 | `Marine Biologist, Bozeman` | Unsupported country → graceful message, no crash |
-| `Data Anlyst, Bangalore` | Still resolves; brief |
+| `Data Anlyst, London` | Still resolves; brief |
 
 ## Demo checklist
 

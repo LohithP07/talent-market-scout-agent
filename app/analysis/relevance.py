@@ -9,6 +9,20 @@ GENERIC_ROLE_TOKENS = {
     "remote", "hybrid", "contract", "permanent", "full", "part", "time",
 }
 
+ROLE_NOUNS = {
+    "analyst", "engineer", "developer", "scientist", "manager", "designer",
+    "consultant", "specialist", "nurse", "accountant", "administrator",
+    "architect", "technician", "coordinator", "director", "lead", "associate",
+    "recruiter", "writer", "marketer", "sales", "representative", "clerk",
+    "operator", "driver", "teacher", "therapist",
+}
+
+GENERIC_MODIFIERS = {
+    "business", "senior", "lead", "junior", "staff", "principal", "global",
+    "regional", "associate", "assistant", "deputy", "head", "chief", "vice",
+    "president", "corporate", "enterprise",
+}
+
 STOPWORDS = {
     "and", "or", "the", "a", "an", "of", "for", "in", "at", "to", "with",
     "job", "role", "position", "opening", "opportunity", "hiring",
@@ -32,16 +46,25 @@ def is_relevant(posting: dict, plan: dict) -> tuple[bool, str]:
 
     variants = [v for v in plan.get("title_variants", []) if v]
     variant_tokens: set[str] = set()
+    variant_nouns: set[str] = set()
     for variant in variants:
         vnorm = re.sub(r"\s+", " ", re.sub(r"[^a-z0-9+#. ]+", " ", variant.lower())).strip()
         if vnorm and (vnorm == title_norm or vnorm in title_norm or title_norm in vnorm):
             return True, f"title matches '{variant}'"
         variant_tokens |= _tokens(variant) - GENERIC_ROLE_TOKENS
+        variant_nouns |= _tokens(variant) & ROLE_NOUNS
+
+    title_nouns = _tokens(title) & ROLE_NOUNS
+    if variant_nouns and title_nouns and not (variant_nouns & title_nouns):
+        return False, (
+            f"role family mismatch: {', '.join(sorted(title_nouns))} vs "
+            f"{', '.join(sorted(variant_nouns))}"
+        )
 
     distinctive_title = _tokens(title) - GENERIC_ROLE_TOKENS
     overlap = variant_tokens & distinctive_title
-    if overlap:
-        return True, f"title shares: {', '.join(sorted(overlap))}"
+    if overlap - GENERIC_MODIFIERS:
+        return True, f"title shares: {', '.join(sorted(overlap - GENERIC_MODIFIERS))}"
 
     text = f"{title} {(posting.get('description') or '').lower()}"
     hits = [t for t in plan.get("relevance_terms", []) if t and t.lower() in text]

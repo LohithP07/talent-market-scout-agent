@@ -1,0 +1,425 @@
+{
+  "role": "Software Engineer",
+  "location": "Austin, Texas",
+  "country": "us",
+  "currency": "USD",
+  "period": "year",
+  "as_of": "2026-12-12T07:35:29.943730+00:00",
+  "summary": "Demand for Software Engineer (Java/Angular) is competitive: 55 relevant postings from 35 employers, with a median age of 6.5 days. Disclosed pay has a median of $165k (IQR $143k – $192k) from 17 postings; only 31% of ads disclose pay, so treat the band as directional. The most requested skills are Java, Angular and SQL; lead the job description with them. Caveat: skill shares cover the 47% of postings with usable evidence; only 36% of postings name the target location, so demand is an upper bound.",
+  "market_size_estimate": 83,
+  "demand": {
+    "market_count": 83,
+    "fetched": 83,
+    "deduped": 76,
+    "relevant": 55,
+    "duplicates_removed": 7,
+    "median_age_days": 6.47,
+    "stale_share": 0.0,
+    "recent_14d_share": 0.7455,
+    "employer_count": 35,
+    "top_employers": [
+      {
+        "employer": "Charles Schwab",
+        "count": 7
+      },
+      {
+        "employer": "Capital One",
+        "count": 4
+      },
+      {
+        "employer": "Oracle",
+        "count": 3
+      },
+      {
+        "employer": "Deloitte",
+        "count": 3
+      },
+      {
+        "employer": "Insight Global",
+        "count": 3
+      }
+    ],
+    "top5_share": 0.3636,
+    "top1_share": 0.1273,
+    "remote_share": 0.1818,
+    "location_match": 0.3636
+  },
+  "compensation": {
+    "currency": "USD",
+    "period": "year",
+    "n_disclosed": 17,
+    "median": 165360.0,
+    "p25": 142750.0,
+    "p75": 192400.0,
+    "disclosure_rate": 0.3091,
+    "predicted_share": 0.6909,
+    "n_predicted": 38,
+    "assumptions": [
+      "Structured Adzuna salaries are treated as annual values; values below 500 are treated as hourly and annualised at 2,080 hours/year.",
+      "Salaries parsed from descriptions are annualised (hourly x 2,080, monthly x 12, weekly x 52).",
+      "Predicted salaries are excluded from the median and reported separately."
+    ]
+  },
+  "skills": [
+    {
+      "skill": "Java",
+      "count": 12,
+      "share": 0.4615,
+      "category": "technical"
+    },
+    {
+      "skill": "Angular",
+      "count": 6,
+      "share": 0.2308,
+      "category": "technical"
+    },
+    {
+      "skill": "SQL",
+      "count": 4,
+      "share": 0.1538,
+      "category": "technical"
+    },
+    {
+      "skill": "TypeScript",
+      "count": 4,
+      "share": 0.1538,
+      "category": "technical"
+    },
+    {
+      "skill": "React",
+      "count": 4,
+      "share": 0.1538,
+      "category": "technical"
+    },
+    {
+      "skill": ".NET",
+      "count": 4,
+      "share": 0.1538,
+      "category": "technical"
+    },
+    {
+      "skill": "Microservices",
+      "count": 4,
+      "share": 0.1538,
+      "category": "technical"
+    },
+    {
+      "skill": "Python",
+      "count": 3,
+      "share": 0.1154,
+      "category": "technical"
+    },
+    {
+      "skill": "Oracle",
+      "count": 3,
+      "share": 0.1154,
+      "category": "technical"
+    },
+    {
+      "skill": "Spring",
+      "count": 3,
+      "share": 0.1154,
+      "category": "technical"
+    },
+    {
+      "skill": "JavaScript",
+      "count": 2,
+      "share": 0.0769,
+      "category": "technical"
+    },
+    {
+      "skill": "C#",
+      "count": 2,
+      "share": 0.0769,
+      "category": "technical"
+    },
+    {
+      "skill": "Machine Learning",
+      "count": 2,
+      "share": 0.0769,
+      "category": "technical"
+    },
+    {
+      "skill": "LLM",
+      "count": 2,
+      "share": 0.0769,
+      "category": "technical"
+    },
+    {
+      "skill": "Databricks",
+      "count": 1,
+      "share": 0.0385,
+      "category": "technical"
+    },
+    {
+      "skill": "Spark",
+      "count": 1,
+      "share": 0.0385,
+      "category": "technical"
+    },
+    {
+      "skill": "AWS",
+      "count": 1,
+      "share": 0.0385,
+      "category": "technical"
+    },
+    {
+      "skill": "Node.js",
+      "count": 1,
+      "share": 0.0385,
+      "category": "technical"
+    },
+    {
+      "skill": "Agile",
+      "count": 1,
+      "share": 0.0385,
+      "category": "technical"
+    },
+    {
+      "skill": "Android",
+      "count": 1,
+      "share": 0.0385,
+      "category": "technical"
+    },
+    {
+      "skill": "Leadership",
+      "count": 1,
+      "share": 0.0385,
+      "category": "soft"
+    },
+    {
+      "skill": "SQL Server",
+      "count": 1,
+      "share": 0.0385,
+      "category": "technical"
+    },
+    {
+      "skill": "Vue",
+      "count": 1,
+      "share": 0.0385,
+      "category": "technical"
+    },
+    {
+      "skill": "iOS",
+      "count": 1,
+      "share": 0.0385,
+      "category": "technical"
+    }
+  ],
+  "skill_coverage": 0.4727,
+  "insights": [
+    {
+      "key": "demand_volume",
+      "statement": "**55** relevant postings were analysed from **83** fetched; Adzuna reports **83** matching ads for the primary query, after **7** duplicates were removed.",
+      "confidence": "Low",
+      "evidence_count": 55,
+      "evidence_ids": [
+        "5999928661",
+        "5999928602",
+        "6000759450",
+        "6000567834",
+        "6000301951",
+        "5999906028",
+        "5999904180",
+        "5999404495",
+        "5999249425",
+        "5999247249"
+      ],
+      "rationale": "Demand: n=55; consistency=1.00; data quality=0.36 -> Low."
+    },
+    {
+      "key": "location_scope",
+      "statement": "Only **36%** of analysed postings explicitly name the target location; the rest may be nearby, remote or mislabelled. Treat the demand count as an upper bound on the local market.",
+      "confidence": "Low",
+      "evidence_count": 55,
+      "evidence_ids": [
+        "5999928661",
+        "5999928602",
+        "6000759450",
+        "6000567834",
+        "6000301951",
+        "5999906028",
+        "5999904180",
+        "5999404495",
+        "5999249425",
+        "5999247249"
+      ],
+      "rationale": "Location match 0.36; below the 0.80 scope threshold."
+    },
+    {
+      "key": "demand_recency",
+      "statement": "**75%** of relevant postings were created in the last 14 days; the median age is **6.5** days.",
+      "confidence": "Low",
+      "evidence_count": 55,
+      "evidence_ids": [
+        "5999928661",
+        "5999928602",
+        "6000759450",
+        "6000567834",
+        "6000301951",
+        "5999906028",
+        "5999904180",
+        "5999404495",
+        "5999249425",
+        "5999247249"
+      ],
+      "rationale": "Demand: n=55; consistency=1.00; data quality=0.36 -> Low."
+    },
+    {
+      "key": "demand_employers",
+      "statement": "**35** distinct employers are hiring; the top employers are Charles Schwab (7), Capital One (4), Oracle (3). The top 5 account for **36%** of postings.",
+      "confidence": "High",
+      "evidence_count": 55,
+      "evidence_ids": [
+        "5999928661",
+        "5999928602",
+        "6000759450",
+        "6000567834",
+        "6000301951",
+        "5999906028",
+        "5999904180",
+        "5999404495",
+        "5999249425",
+        "5999247249"
+      ],
+      "rationale": "Employers: n=55; consistency=1.00; data quality=0.95 -> High."
+    },
+    {
+      "key": "compensation_median",
+      "statement": "Median disclosed salary is **$165k** (IQR **$143k – $192k**) from **17** postings.",
+      "confidence": "Medium",
+      "evidence_count": 17,
+      "evidence_ids": [
+        "5999928661",
+        "5999928602",
+        "6000759450",
+        "6000567834",
+        "6000301951",
+        "5999906028",
+        "5999904180",
+        "5999404495",
+        "5999249425",
+        "5999247249"
+      ],
+      "rationale": "Compensation: n=17; consistency=0.70; data quality=0.31 -> Medium."
+    },
+    {
+      "key": "compensation_disclosure",
+      "statement": "**31%** of relevant postings disclose pay; **69%** carry Adzuna-predicted salaries, which are excluded from the median.",
+      "confidence": "High",
+      "evidence_count": 55,
+      "evidence_ids": [
+        "5999928661",
+        "5999928602",
+        "6000759450",
+        "6000567834",
+        "6000301951",
+        "5999906028",
+        "5999904180",
+        "5999404495",
+        "5999249425",
+        "5999247249"
+      ],
+      "rationale": "Pay-disclosure fact across n=55 postings."
+    },
+    {
+      "key": "skills_top",
+      "statement": "The most requested skills are **Java** (46%), **Angular** (23%), **SQL** (15%).",
+      "confidence": "Medium",
+      "evidence_count": 26,
+      "evidence_ids": [
+        "5999928661",
+        "5999928602",
+        "6000759450",
+        "6000567834",
+        "6000301951",
+        "5999906028",
+        "5999904180",
+        "5999404495",
+        "5999249425",
+        "5999247249"
+      ],
+      "rationale": "Skills: n=26; consistency=0.46; data quality=0.47 -> Medium."
+    }
+  ],
+  "recommendations": {
+    "title": "Software Engineer (Java/Angular)",
+    "title_variants": [
+      "Software Engineer",
+      "Software Developer",
+      "Full Stack Engineer",
+      "Back End Developer",
+      "Front End Developer",
+      "Application Engineer"
+    ],
+    "salary_band_low": 142750.0,
+    "salary_band_high": 192400.0,
+    "currency": "USD",
+    "top_skills": [
+      "Java",
+      "Angular",
+      "SQL",
+      "TypeScript",
+      "React"
+    ],
+    "rationale": "Title reflects the primary search wording; the band is the middle 50% of disclosed salaries; the skills are the most frequently requested technical skills."
+  },
+  "hiring_outlook": {
+    "verdict": "Competitive",
+    "reason": "The market is competitive, supported by 35 active employers hiring for this role.",
+    "inputs": {
+      "relevant": 55,
+      "employers": 35,
+      "stale_share": 0.0,
+      "top5_share": 0.3636,
+      "pay_disclosure_rate": 0.3091,
+      "iqr_ratio": 0.3003,
+      "rule": "many_employers"
+    }
+  },
+  "run_notes": {
+    "questions": [
+      {
+        "field": "role",
+        "question": "Which kind of engineer is this?",
+        "answer": "Software engineer"
+      },
+      {
+        "field": "location_scope",
+        "question": "How broad should the Texas search be?",
+        "answer": "Austin metro"
+      }
+    ],
+    "assumptions": [
+      "Seniority was not specified; assumed mid-level.",
+      "Currency was inferred from the target country.",
+      "Structured Adzuna salaries are treated as annual values; values below 500 are treated as hourly and annualised at 2,080 hours/year.",
+      "Salaries parsed from descriptions are annualised (hourly x 2,080, monthly x 12, weekly x 52).",
+      "Predicted salaries are excluded from the median and reported separately.",
+      "Only 47% of postings yielded skill evidence; Adzuna truncates descriptions, so skill shares cover those postings only.",
+      "Only 36% of postings match the target location string; the market scope may be wider."
+    ],
+    "postings_fetched": 83,
+    "duplicates_removed": 7,
+    "postings_analysed": 55,
+    "retries_used": 0,
+    "broadening": [],
+    "errors": [],
+    "api_calls": 6,
+    "cache_hits": 3,
+    "model": "gemini-3.5-flash-lite",
+    "fallback_model": "gemini-3.1-flash-lite",
+    "prompt_version": "2026-12-12.1",
+    "data_source": "Adzuna API",
+    "generated_at": "2026-12-12T07:35:29.943730+00:00",
+    "duration_seconds": 49.1
+  },
+  "method": [
+    "Source: Adzuna API, retrieved 2026-12-12T07:35:29 UTC.",
+    "Window: postings up to 30 days old; query variants: Software Engineer, Software Developer, Full Stack Engineer, Back End Developer, Front End Developer, Application Engineer",
+    "Dedupe: exact id, company+title+location fingerprint, and 5-gram description similarity (Jaccard >= 0.85).",
+    "Salary: disclosed structured values plus salary strings parsed from descriptions; predicted salaries excluded; annualised to the local currency.",
+    "Confidence: computed from evidence count, consistency and data quality (see app/analysis/confidence.py).",
+    "Relevance: title-family matching plus description terms; excluded postings are reported in run notes."
+  ]
+}

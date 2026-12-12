@@ -67,7 +67,7 @@ def _init_state() -> None:
     st.session_state.setdefault("pending", None)
     st.session_state.setdefault("result", None)
     st.session_state.setdefault("role_input", "Data Analyst")
-    st.session_state.setdefault("location_input", "Bangalore")
+    st.session_state.setdefault("location_input", "London")
     st.query_params["thread"] = st.session_state.thread_id
 
 
@@ -133,7 +133,7 @@ with st.sidebar:
 
     st.divider()
     st.caption("Examples")
-    st.button("Data Analyst · Bangalore", on_click=_example, args=("Data Analyst", "Bangalore"), use_container_width=True)
+    st.button("Data Analyst · London", on_click=_example, args=("Data Analyst", "London"), use_container_width=True)
     st.button("Engineer · Texas", on_click=_example, args=("Engineer", "Texas"), use_container_width=True)
     st.button("Registered Nurse · Manchester", on_click=_example, args=("Registered Nurse", "Manchester"), use_container_width=True)
 
@@ -243,8 +243,8 @@ else:
 4. **Analyse** demand, disclosed pay and skills, with confidence tags and evidence counts.
 5. **Write** a short brief as Markdown and JSON.
 
-Try the two assessment scenarios: **Data Analyst, Bangalore** should go straight through;
+Try the two assessment scenarios: **Data Analyst, London** should go straight through;
 **Engineer, Texas** should pause and ask which discipline and which part of Texas.
         """
     )
-    st.info("Use the sidebar to run the agent. The default example is Data Analyst · Bangalore.")
+    st.info("Use the sidebar to run the agent. The default example is Data Analyst · London.")

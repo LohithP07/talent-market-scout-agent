@@ -17,12 +17,12 @@ def main() -> int:
     result = search_jobs.invoke(
         {
             "query": "Data Analyst",
-            "country": "in",
-            "location": "Bangalore",
+            "country": "gb",
+            "location": "London",
             "page": 1,
             "results_per_page": 5,
             "max_days_old": 30,
-            "title_only": True,
+            "title_only": False,
         }
     )
     print(f"\nAdzuna test: count={result.get('count')} returned={result.get('returned')} "

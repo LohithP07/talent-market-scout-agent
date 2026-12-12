@@ -11,6 +11,10 @@ SKILL_ALIASES: dict[str, list[str]] = {
     "R": ["r programming", "r language", "rstudio"],
     "Excel": ["excel", "ms excel", "microsoft excel", "advanced excel"],
     "Power BI": ["power bi", "powerbi", "power-bi"],
+    "Power Query": ["power query"],
+    "Microsoft Fabric": ["ms fabric", "microsoft fabric"],
+    "Copilot": ["copilot", "microsoft copilot"],
+    "Workday": ["workday", "workday hcm"],
     "Tableau": ["tableau"],
     "Looker": ["looker"],
     "Qlik": ["qlik"],
@@ -135,6 +139,12 @@ for canonical, aliases in SKILL_ALIASES.items():
     for alias in aliases:
         _ALIAS_TO_CANONICAL[alias.lower()] = canonical
 
+# Model-extracted names that should fold into an existing canonical skill but
+# are too ambiguous to match as free-text aliases (standalone "net" could mean
+# net revenue, so it is only canonicalised, never regex-matched).
+_ALIAS_TO_CANONICAL["net"] = ".NET"
+_ALIAS_TO_CANONICAL["dot net"] = ".NET"
+
 
 def _alias_pattern(alias: str) -> re.Pattern:
     escaped = re.escape(alias.lower())
@@ -184,30 +194,64 @@ def category_of(skill: str) -> str:
 
 
 def count_skills(postings: list[dict]) -> tuple[list[dict], float]:
-    """Count a skill once per posting. Returns (stats, description_coverage)."""
+    """Count a skill once per posting.
+
+    Returns (stats, skill_coverage), where skill_coverage is the share of
+    postings that yielded any skill evidence. Adzuna truncates descriptions to
+    roughly 500 characters, so shares are computed over postings with evidence
+    rather than treating missing text as proof a skill is absent.
+    """
     counts: Counter[str] = Counter()
-    described = 0
+    with_evidence = 0
+    total = len(postings) or 1
     for posting in postings:
         text = f"{posting.get('title', '')} {posting.get('description', '')}"
         skills = set(canonicalize_skills(posting.get("skills", []))) | extract_skills(text)
         for skill in skills:
             counts[skill] += 1
-        if len((posting.get("description") or "")) >= 40:
-            described += 1
-    total = len(postings) or 1
+        if skills:
+            with_evidence += 1
+    denominator = with_evidence or 1
     stats = [
         {
             "skill": skill,
             "count": count,
-            "share": round(count / total, 4),
+            "share": round(count / denominator, 4),
             "category": category_of(skill),
         }
         for skill, count in counts.items()
     ]
     stats.sort(key=lambda item: (-item["count"], SKILL_PRIORITY.get(item["skill"], 999), item["skill"]))
-    return stats, round(described / total, 4)
+    return stats, round(with_evidence / total, 4)
 
 
-def top_technical(skills: list[dict], limit: int = 5) -> list[str]:
-    technical = [s for s in skills if s.get("category") != "soft"]
-    return [s["skill"] for s in technical[:limit]]
+TECHNICAL_ROLE_TOKENS = {
+    "engineer", "developer", "analyst", "scientist", "architect", "technician",
+    "devops", "sre", "data", "software", "cloud", "security", "qa", "bi",
+}
+
+
+def is_technical_role(role: str) -> bool:
+    lower = (role or "").lower()
+    return any(token in lower for token in TECHNICAL_ROLE_TOKENS)
+
+
+def visible_skills(skills: list[dict], limit: int = 10, role: str = "") -> list[dict]:
+    """Skills a reader should see, given the role family.
+
+    For technical roles, show technical skills only; regex extraction can pick
+    up domain words such as "sales" or "accounting" from a financial context.
+    For domain roles (nursing, sales, accounting), show domain skills first so
+    "Nursing" is not hidden by an incidental mention of Excel.
+    """
+    non_soft = [s for s in skills if s.get("category") != "soft"]
+    if role and not is_technical_role(role):
+        domain = [s for s in non_soft if s.get("category") == "domain"]
+        other = [s for s in non_soft if s.get("category") != "domain"]
+        return (domain + other)[:limit]
+    technical = [s for s in non_soft if s.get("category") == "technical"]
+    return (technical or non_soft)[:limit]
+
+
+def top_technical(skills: list[dict], limit: int = 5, role: str = "") -> list[str]:
+    return [s["skill"] for s in visible_skills(skills, limit, role)]

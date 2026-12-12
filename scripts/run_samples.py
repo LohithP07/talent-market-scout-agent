@@ -36,8 +36,8 @@ def run_case(name: str, request: dict, answers: dict | None, out_root: Path) -> 
 def main() -> int:
     out_root = Path("samples")
     run_case(
-        "clear_data_analyst_bangalore",
-        {"role": "Data Analyst", "location": "Bangalore"},
+        "clear_data_analyst_london",
+        {"role": "Data Analyst", "location": "London"},
         None,
         out_root,
     )

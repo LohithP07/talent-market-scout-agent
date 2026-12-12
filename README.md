@@ -13,7 +13,7 @@ Built for the Joveo AI Enablement Intern technical assessment.
 Input:
 
 ```text
-Data Analyst, Bangalore
+Data Analyst, London
 ```
 
 Output: a Markdown + JSON brief with:
@@ -125,7 +125,7 @@ cp .env.example .env      # Windows: copy .env.example .env
 Run the CLI:
 
 ```bash
-python -m app.cli --role "Data Analyst" --location "Bangalore"
+python -m app.cli --role "Data Analyst" --location "London"
 ```
 
 Run the ambiguous scenario:
@@ -148,10 +148,10 @@ which is useful for testing the graph and the pause. Real briefs need Adzuna and
 | Variable | Purpose |
 |---|---|
 | `LLM_PROVIDER` | `openai`, `anthropic` or `google` |
-| `LLM_MODEL` | e.g. `gpt-4o-mini`, `claude-3-5-haiku-latest`, `gemini-2.0-flash` |
+| `LLM_MODEL` | e.g. `gemini-3.5-flash-lite`, `gpt-4o-mini`, `claude-3-5-haiku-latest` |
 | `OPENAI_API_KEY` / `ANTHROPIC_API_KEY` / `GOOGLE_API_KEY` | Provider key |
 | `ADZUNA_APP_ID`, `ADZUNA_APP_KEY` | Free Adzuna credentials |
-| `MAX_RELEVANT_TARGET` | Relevant-posting threshold (default 30) |
+| `MAX_RELEVANT_TARGET` | Relevant-posting target (default 50) |
 | `MAX_SEARCH_ATTEMPTS` | Broadening cap (default 2) |
 | `MAX_TOOL_CALLS` | Tool-call budget per fetch (default 6) |
 
@@ -163,8 +163,14 @@ Two runs are in [`samples/`](samples/):
 
 | Run | Request | What it demonstrates |
 |---|---|---|
-| [`clear_data_analyst_bangalore`](samples/clear_data_analyst_bangalore/) | `Data Analyst, Bangalore` | Clear request → no pause → brief |
+| [`clear_data_analyst_london`](samples/clear_data_analyst_london/) | `Data Analyst, London` | Clear request → no pause → brief |
 | [`ambiguous_engineer_texas`](samples/ambiguous_engineer_texas/) | `Engineer, Texas` | Ambiguous request → 2 questions → resume → brief |
+
+The London run analysed **57 relevant postings** from 47 employers and found a **£52k median**
+disclosed salary (middle 50% £44k–£85k, n=25, 44% disclosure). The Austin run analysed **55 relevant
+postings** after clarification and found a **$165k median** (middle 50% $143k–$192k, n=17, 31%
+disclosure); it also flags that only 36% of postings name the target location, so demand is an upper
+bound. Both briefs carry confidence tags, skill-evidence coverage and run notes.
 
 Regenerate both with:
 
@@ -216,7 +222,7 @@ similarity within the same employer) and filtered for relevance.
 
 ### 3. The retry loop
 
-`evaluate_results` counts **relevant** postings, not raw ones. If fewer than 30, `broaden` adds title
+`evaluate_results` counts **relevant** postings, not raw ones. If fewer than 50, `broaden` adds title
 variants and widens the distance/recency window, then routes back to `fetch`. After **two**
 attempts the graph proceeds with what it has and `run_notes` says so.
 
@@ -231,7 +237,8 @@ LangGraph's `Send` API. The model extracts skills, seniority, salary mentions an
   excluded from the median and reported separately; description-parsed salaries supplement
   structured fields; median and p25/p75; disclosure rate.
 - **Skills:** alias canonicalization (`Postgres`/`PostgreSQL`, `Power BI`/`powerbi`), counted once per
-  posting, technical vs. soft.
+  posting, technical vs. domain vs. soft; shares are computed over postings that yielded skill
+  evidence, and that coverage is reported.
 
 **Confidence is computed, not generated.** Each insight's tag depends on evidence count,
 consistency and a data-quality gate:
@@ -240,7 +247,7 @@ consistency and a data-quality gate:
 |---|---|---|---|---|---|
 | Demand | Relevant postings | Location match | Unresolved locations | n≥25, match≥0.75 | n≥10 |
 | Compensation | Disclosed salaries | 1 − IQR/median | Disclosure rate | n≥25, disclosure≥50% | n≥8, disclosure≥15% |
-| Skills | Relevant postings | Top-skill share | Description coverage | n≥25, share≥35%, coverage≥60% | n≥10, share≥20% |
+| Skills | Postings with skill evidence | Top-skill share | Skill-evidence coverage | n≥25, share≥35%, coverage≥60% | n≥10, share≥20% |
 
 If fewer than 10% of postings disclose pay, compensation is capped at **Low**, regardless of n.
 
@@ -284,7 +291,7 @@ in the computed stats. If the call fails, the deterministic brief is used.
 - **`MemorySaver` is demo-grade.** A process restart loses paused runs. Production would use a
   durable checkpointer and auth.
 - **Confidence thresholds are hand-set.** They encode caution, not statistical guarantees.
-- **Cost/latency.** A run makes 4–12 Adzuna calls and 2–8 LLM calls, typically 30–90 seconds.
+- **Cost/latency.** A run makes 4–12 Adzuna calls and 2–8 LLM calls, typically 20–60 seconds.
 
 ---
 
@@ -294,8 +301,9 @@ in the computed stats. If the call fails, the deterministic brief is used.
 pytest -q
 ```
 
-Covers salary parsing/normalization, dedupe, skill canonicalization, confidence boundaries, outlook
-rules, and graph paths: clear skip, ambiguous interrupt/resume, retry cap, and zero-result handling.
+Covers salary parsing/normalization, dedupe, skill canonicalization, role/location rules, confidence
+boundaries, outlook rules, and graph paths: clear skip, ambiguous interrupt/resume, retry cap,
+zero-result handling and LLM-guided paths. **57 tests passing.**
 
 ---
 
@@ -311,6 +319,7 @@ app/
   llm.py              # model factory, structured output retries, tool call
   prompts.py          # prompt templates + version
   location.py         # country/currency resolution
+  text.py             # role title-casing and money formatting
   tools/adzuna.py     # @tool search_jobs, retries, cache, redaction
   nodes/
     intake.py         # intake, assess_clarity, clarify (interrupt)

@@ -62,11 +62,11 @@ def compensation_confidence(n_disclosed: int, disclosure_rate: float, iqr_ratio:
     return result, rationale("Compensation", n_disclosed, consistency, disclosure_rate, result)
 
 
-def skills_confidence(n: int, top_share: float, description_coverage: float) -> tuple[Confidence, str]:
+def skills_confidence(n: int, top_share: float, skill_coverage: float) -> tuple[Confidence, str]:
     result = tag(
         n,
         consistency=top_share,
-        data_quality=description_coverage,
+        data_quality=skill_coverage,
         high_n=25,
         medium_n=10,
         high_consistency=0.35,
@@ -74,7 +74,7 @@ def skills_confidence(n: int, top_share: float, description_coverage: float) -> 
         high_quality=0.6,
         medium_quality=0.3,
     )
-    return result, rationale("Skills", n, top_share, description_coverage, result)
+    return result, rationale("Skills", n, top_share, skill_coverage, result)
 
 
 def evidence_confidence(n: int, coverage: float) -> tuple[Confidence, str]:

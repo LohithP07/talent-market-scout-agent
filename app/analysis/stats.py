@@ -19,7 +19,7 @@ from app.analysis.salary import (
     normalize_structured_salary,
     parse_salary_mentions,
 )
-from app.analysis.skills import count_skills, top_technical
+from app.analysis.skills import count_skills, top_technical, visible_skills
 from app.formatting import format_band, format_money
 from app.location import country_currency, location_terms
 from app.schemas import AnalysisStats
@@ -81,7 +81,10 @@ def build_stats(
     for posting in relevant:
         key = normalize_company(posting.get("company", ""))
         employer_counts[key] += 1
-        employer_display.setdefault(key, (posting.get("company") or "Unknown").strip())
+        display = (posting.get("company") or "").strip()
+        if not display or display.lower() in {"unknown", "n/a", "na"}:
+            display = "Undisclosed employer"
+        employer_display.setdefault(key, display)
     top_employers = [
         {"employer": employer_display.get(key, key), "count": count}
         for key, count in employer_counts.most_common(5)
@@ -89,7 +92,7 @@ def build_stats(
     top5_share = round(sum(c for _, c in employer_counts.most_common(5)) / total, 4) if total else 0.0
     top1_share = round(employer_counts.most_common(1)[0][1] / total, 4) if total and employer_counts else 0.0
 
-    skills, description_coverage = count_skills(relevant)
+    skills, skill_coverage = count_skills(relevant)
 
     salary_records: list[dict] = []
     for posting in relevant:
@@ -137,9 +140,10 @@ def build_stats(
         notes.append("Posting set was capped before analysis; see run notes.")
     if total == 0:
         notes.append("No relevant postings found; the brief is not usable.")
-    if description_coverage < 0.6:
+    if skill_coverage < 0.5:
         notes.append(
-            f"Only {description_coverage:.0%} of postings have a usable description; skill counts may undercount."
+            f"Only {skill_coverage:.0%} of postings yielded skill evidence; "
+            "Adzuna truncates descriptions, so skill shares cover those postings only."
         )
     if demand["location_match"] < 0.8:
         notes.append(
@@ -148,10 +152,11 @@ def build_stats(
 
     stats = AnalysisStats(
         as_of=now.isoformat(),
+        role=(plan.get("title_variants") or [""])[0],
         demand=demand,
         compensation=compensation,
         skills=skills,
-        description_coverage=description_coverage,
+        skill_coverage=skill_coverage,
         truncated=truncated,
         notes=notes,
         evidence_ids=[str(p.get("id")) for p in relevant[:40]],
@@ -184,7 +189,7 @@ def build_insights(stats: dict) -> list[dict]:
     location_match = float(demand.get("location_match") or 0)
     conf, why = demand_confidence(relevant, location_match)
     market_part = (
-        f"; Adzuna reports **{demand['market_count']:,}** matching ads in the market"
+        f"; Adzuna reports **{demand['market_count']:,}** matching ads for the primary query"
         if demand.get("market_count")
         else ""
     )
@@ -201,6 +206,22 @@ def build_insights(stats: dict) -> list[dict]:
             "rationale": why,
         }
     )
+
+    if location_match < 0.8:
+        insights.append(
+            {
+                "key": "location_scope",
+                "statement": (
+                    f"Only **{location_match:.0%}** of analysed postings explicitly name the target "
+                    "location; the rest may be nearby, remote or mislabelled. Treat the demand "
+                    "count as an upper bound on the local market."
+                ),
+                "confidence": "Low",
+                "evidence_count": relevant,
+                "evidence_ids": evidence,
+                "rationale": f"Location match {location_match:.2f}; below the 0.80 scope threshold.",
+            }
+        )
 
     conf, why = demand_confidence(relevant, location_match)
     insights.append(
@@ -280,21 +301,21 @@ def build_insights(stats: dict) -> list[dict]:
         }
     )
 
-    technical = [s for s in skills if s.get("category") != "soft"]
+    technical = visible_skills(skills, 3, stats.get("role", ""))
     if technical:
         top = technical[:3]
         parts = ", ".join(f"**{s['skill']}** ({s['share']:.0%})" for s in top)
         conf, why = skills_confidence(
-            relevant,
+            max(1, round(float(stats.get("skill_coverage") or 0) * relevant)),
             float(top[0]["share"]),
-            float(stats.get("description_coverage") or 0),
+            float(stats.get("skill_coverage") or 0),
         )
         insights.append(
             {
                 "key": "skills_top",
                 "statement": f"The most requested skills are {parts}.",
                 "confidence": conf,
-                "evidence_count": relevant,
+                "evidence_count": max(1, round(float(stats.get("skill_coverage") or 0) * relevant)),
                 "evidence_ids": evidence,
                 "rationale": why,
             }
@@ -304,8 +325,9 @@ def build_insights(stats: dict) -> list[dict]:
 
 def build_recommendations(stats: dict, plan: dict) -> dict:
     skills = stats.get("skills", [])
-    top = top_technical(skills, 5)
     variants = [v for v in plan.get("title_variants", []) if v]
+    role_for_skills = variants[0] if variants else ""
+    top = top_technical(skills, 5, role_for_skills)
     base = variants[0] if variants else plan.get("location_query", "")
     title = base
     if top:
@@ -341,7 +363,7 @@ def build_recommendations(stats: dict, plan: dict) -> dict:
 def build_summary(stats: dict, outlook: dict, recommendation: dict) -> str:
     demand = stats["demand"]
     comp = stats["compensation"]
-    skills = [s for s in stats.get("skills", []) if s.get("category") != "soft"]
+    skills = visible_skills(stats.get("skills", []), 3, stats.get("role", ""))
     currency = comp.get("currency", "")
     role = recommendation.get("title", "the role")
     verdict = outlook.get("verdict", "Competitive").lower()

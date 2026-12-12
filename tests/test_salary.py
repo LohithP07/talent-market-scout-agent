@@ -35,6 +35,26 @@ def test_ignores_wrong_currency_and_unanchored_numbers():
     assert parse_salary_mentions("We have 5000 employees and 24/7 support.", "USD") == []
 
 
+def test_does_not_treat_rs_inside_words_as_rupees():
+    text = "7 years of experience, 84,000 stores, 30 countries and 700 clients."
+    assert parse_salary_mentions(text, "INR") == []
+
+
+def test_standalone_lpa_range_and_single():
+    range_obs = parse_salary_mentions("CTC: 6-9 LPA depending on experience.", "INR")
+    assert range_obs
+    assert range_obs[0]["low"] == 600_000
+    assert range_obs[0]["high"] == 900_000
+    single = parse_salary_mentions("Compensation up to 12 LPA.", "INR")
+    assert single
+    assert single[0]["low"] == 1_200_000
+
+
+def test_currency_anchored_lpa_range_not_duplicated():
+    obs = parse_salary_mentions("Compensation: ₹6-9 LPA.", "INR")
+    assert len(obs) == 1
+
+
 def test_structured_hourly_is_annualised():
     obs = normalize_structured_salary(40, 50, "USD", False)
     assert obs is not None

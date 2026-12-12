@@ -62,7 +62,7 @@ def test_confidence_compensation_capped_by_low_disclosure():
 def test_confidence_high_with_strong_evidence():
     result, _ = demand_confidence(40, 0.9)
     assert result == "High"
-    result, _ = skills_confidence(40, top_share=0.5, description_coverage=0.8)
+    result, _ = skills_confidence(40, top_share=0.5, skill_coverage=0.8)
     assert result == "High"
 
 

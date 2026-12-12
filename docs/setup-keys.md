@@ -24,10 +24,13 @@ In `.env`:
 
 ```dotenv
 LLM_PROVIDER=google
-LLM_MODEL=gemini-2.0-flash
-LLM_FALLBACK_MODEL=gemini-2.0-flash
+LLM_MODEL=gemini-3.5-flash-lite
+LLM_FALLBACK_MODEL=gemini-3.1-flash-lite
 GOOGLE_API_KEY=your-key-here
 ```
+
+The lite models are used because they return structured output and tool calls in 1–3 seconds;
+larger Gemini models can take 30–60 seconds per call.
 
 ### Option B — OpenAI
 
@@ -53,8 +56,8 @@ ANTHROPIC_API_KEY=sk-ant-...
 ADZUNA_APP_ID=...
 ADZUNA_APP_KEY=...
 LLM_PROVIDER=google
-LLM_MODEL=gemini-2.0-flash
-LLM_FALLBACK_MODEL=gemini-2.0-flash
+LLM_MODEL=gemini-3.5-flash-lite
+LLM_FALLBACK_MODEL=gemini-3.1-flash-lite
 GOOGLE_API_KEY=...
 ```
 
@@ -69,7 +72,7 @@ Expected: `LLM key: SET`, `Adzuna key: SET`, and an Adzuna test line with `error
 ## 5. Run
 
 ```bash
-python -m app.cli --role "Data Analyst" --location "Bangalore"
+python -m app.cli --role "Data Analyst" --location "London"
 python -m app.cli --role "Engineer" --location "Texas"
 streamlit run app/ui.py
 ```
@@ -80,7 +83,7 @@ streamlit run app/ui.py
 python -m scripts.run_samples
 ```
 
-This writes `samples/clear_data_analyst_bangalore/` and
+This writes `samples/clear_data_analyst_london/` and
 `samples/ambiguous_engineer_texas/`.
 
 **Never commit `.env`.** It is already in `.gitignore`; check `git status` before pushing.

@@ -16,7 +16,18 @@ CURRENCY_SYMBOLS = {
 }
 
 _ANCHOR = re.compile(
-    r"(₹|rs\.?|inr|\$|usd|£|gbp|€|eur|s\$|sgd|a\$|aud|c\$|cad|r\$|brl|zar)\s*",
+    r"(₹|\$|£|€|s\$|a\$|c\$|r\$|"
+    r"(?<![a-z])rs\.?(?![a-z])|"
+    r"\binr\b|\busd\b|\bgbp\b|\beur\b|\bsgd\b|\baud\b|\bcad\b|\bbrl\b|\bzar\b)\s*",
+    re.IGNORECASE,
+)
+_LPA_RANGE = re.compile(
+    r"(?<!\d)(\d[\d,]*(?:\.\d+)?)\s*(?:-|–|—|to)\s*(\d[\d,]*(?:\.\d+)?)\s*"
+    r"(lpa|lakhs?\s+per\s+annum|lacs?\s+per\s+annum)",
+    re.IGNORECASE,
+)
+_LPA_SINGLE = re.compile(
+    r"(?<!\d)(\d[\d,]*(?:\.\d+)?)\s*(lpa|lakhs?\s+per\s+annum|lacs?\s+per\s+annum)",
     re.IGNORECASE,
 )
 _NUMBER = re.compile(r"(\d[\d,]*(?:\.\d+)?)\s*(k|K|lakh|lakhs|lac|lacs|crore|cr|m|million)?")
@@ -158,6 +169,57 @@ def parse_salary_mentions(text: str, target_currency: str) -> list[dict]:
                 "predicted": False,
             }
         )
+
+    # Indian ads often write "6-9 LPA" or "CTC 12 LPA" without a currency
+    # symbol. Parse those explicitly, and skip the high number of a range when
+    # the single-value pattern also matches it.
+    if target_currency.upper() == "INR":
+        range_spans: list[tuple[int, int]] = []
+        for match in _LPA_RANGE.finditer(text):
+            low = _to_float(match.group(1))
+            high = _to_float(match.group(2))
+            if low is None or high is None:
+                continue
+            low_annual, high_annual = low * 100_000, high * 100_000
+            key = f"{round(low_annual)}-{round(high_annual)}-INR"
+            if key in seen:
+                range_spans.append((match.start(), match.end()))
+                continue
+            seen.add(key)
+            range_spans.append((match.start(), match.end()))
+            results.append(
+                {
+                    "low": round(min(low_annual, high_annual), 2),
+                    "high": round(max(low_annual, high_annual), 2),
+                    "currency": "INR",
+                    "period": "year",
+                    "raw": match.group(0)[:80],
+                    "source": "description",
+                    "predicted": False,
+                }
+            )
+        for match in _LPA_SINGLE.finditer(text):
+            if any(start <= match.start() < end for start, end in range_spans):
+                continue
+            amount = _to_float(match.group(1))
+            if amount is None:
+                continue
+            annual = amount * 100_000
+            key = f"{round(annual)}-{round(annual)}-INR"
+            if key in seen:
+                continue
+            seen.add(key)
+            results.append(
+                {
+                    "low": round(annual, 2),
+                    "high": round(annual, 2),
+                    "currency": "INR",
+                    "period": "year",
+                    "raw": match.group(0)[:80],
+                    "source": "description",
+                    "predicted": False,
+                }
+            )
     return results
 
 

@@ -1,0 +1,11 @@
+{
+  "rounds": 0,
+  "questions": [],
+  "assumptions": [
+    "Structured Adzuna salaries are treated as annual values; values below 500 are treated as hourly and annualised at 2,080 hours/year.",
+    "Salaries parsed from descriptions are annualised (hourly x 2,080, monthly x 12, weekly x 52).",
+    "Predicted salaries are excluded from the median and reported separately.",
+    "Only 28% of postings yielded skill evidence; Adzuna truncates descriptions, so skill shares cover those postings only.",
+    "Seniority was not specified; assumed mid-level."
+  ]
+}

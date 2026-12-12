@@ -27,6 +27,10 @@ ROLE_FAMILIES = {
 
 AMBIGUOUS_ROLES = set(ROLE_FAMILIES)
 
+# A clarification round is expensive for the user, so only these fields justify
+# a pause. Anything else is an optional refinement and becomes an assumption.
+MATERIAL_CLARITY_FIELDS = {"role", "role_family", "location", "country", "location_scope"}
+
 
 def _role_analysis(role: str) -> dict:
     text = (role or "").strip().lower()
@@ -172,16 +176,27 @@ def assess_clarity(state: dict) -> dict:
             result["errors"] = [error("assess_clarity", exc)]
         return result
 
-    assessment.questions = assessment.questions[:3]
+    material = [
+        q for q in assessment.questions
+        if (q.field or "").strip().lower() in MATERIAL_CLARITY_FIELDS
+    ]
+    dropped = [
+        q for q in assessment.questions
+        if (q.field or "").strip().lower() not in MATERIAL_CLARITY_FIELDS
+    ]
+    assessment.questions = material[:3]
+    if dropped:
+        fields = ", ".join(sorted({q.field.replace("_", " ") for q in dropped}))
+        assumptions.append(
+            f"Skipped optional clarification about {fields}; "
+            "it does not change which postings are searched."
+        )
     if assessment.needs_clarification and not assessment.questions:
-        assessment.questions = [
-            Question(
-                field="details",
-                question="What else should I know to search accurately?",
-                options=[],
-                why="The request was judged ambiguous but no question was generated.",
-            )
-        ]
+        assessment.needs_clarification = False
+        assumptions.append(
+            "The model flagged a possible ambiguity but produced no material "
+            "question; proceeded with defaults."
+        )
     if not assessment.needs_clarification:
         assessment.questions = []
     assessment.assumptions = list(dict.fromkeys(assumptions + assessment.assumptions))

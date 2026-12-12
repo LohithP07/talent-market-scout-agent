@@ -14,6 +14,7 @@ from app.nodes.common import error, is_no_llm_error, now_iso, plan_of, request_o
 from app.prompts import BATCH_SYSTEM, BRIEF_SYSTEM, batch_user, brief_user
 from app.rendering.markdown import render_brief
 from app.schemas import BatchExtraction, BriefNarrative, MarketBrief, RunNotes
+from app.text import compact_money, title_case_role
 
 
 def prepare_batches(state: dict) -> dict:
@@ -102,8 +103,9 @@ def merge_analysis(state: dict) -> dict:
     for posting in postings:
         item = extracted.get(str(posting.get("id"))) or {}
         skills = canonicalize_skills(item.get("skills") or [])
-        if not skills:
-            skills = sorted(extract_skills(f"{posting.get('title', '')} {posting.get('description', '')}"))
+        for skill in sorted(extract_skills(f"{posting.get('title', '')} {posting.get('description', '')}")):
+            if skill not in skills:
+                skills.append(skill)
         description = posting.get("description") or ""
         mentions = item.get("salary_mentions") or []
         if mentions:
@@ -229,6 +231,12 @@ def _sentence_count(text: str) -> int:
     return len([s for s in re.split(r"(?<=[.!?])\s+", (text or "").strip()) if s])
 
 
+def _usable_text(text: str, minimum_words: int = 4) -> bool:
+    """Reject one-word narrative fields that add no information."""
+    stripped = (text or "").strip()
+    return len(stripped) >= 20 and len(stripped.split()) >= minimum_words
+
+
 def _polish_analysis(state: dict, stats: dict, analysis: dict) -> tuple[dict, list[dict]]:
     settings = get_settings()
     if not settings.has_llm():
@@ -257,12 +265,21 @@ def _polish_analysis(state: dict, stats: dict, analysis: dict) -> tuple[dict, li
     statements = {insight.get("key"): insight for insight in analysis.get("insights", [])}
     for key, statement in (narrative.insight_statements or {}).items():
         insight = statements.get(key)
-        if insight and statement.strip() and _safe_text(statement, allowed):
+        if insight and _usable_text(statement, 3) and _safe_text(statement, allowed):
             insight["statement"] = statement.strip()
 
-    if narrative.outlook_reason.strip() and _safe_text(narrative.outlook_reason, allowed):
+    verdict = analysis.get("outlook", {}).get("verdict", "")
+    if (
+        _usable_text(narrative.outlook_reason)
+        and narrative.outlook_reason.strip().lower() != verdict.lower()
+        and "verdict" not in narrative.outlook_reason.lower()
+        and _numbers(narrative.outlook_reason)
+        and _safe_text(narrative.outlook_reason, allowed)
+    ):
         analysis.setdefault("outlook", {})["reason"] = narrative.outlook_reason.strip()
-    if narrative.recommendation_rationale.strip() and _safe_text(narrative.recommendation_rationale, allowed):
+    if _usable_text(narrative.recommendation_rationale) and _safe_text(
+        narrative.recommendation_rationale, allowed
+    ):
         analysis.setdefault("recommendation", {})["rationale"] = narrative.recommendation_rationale.strip()
     return analysis, []
 
@@ -288,18 +305,45 @@ def write_brief(state: dict) -> dict:
     compensation = stats.get("compensation", {})
     market_count = fetch_stats.get("market_count") or demand.get("market_count")
 
+    summary = analysis.get("summary", "")
+    disclosure = float(compensation.get("disclosure_rate") or 0)
+    skill_coverage = float(stats.get("skill_coverage") or 0)
+    summary_lower = summary.lower()
+    caveats: list[str] = []
+    if (
+        compensation.get("median") is not None
+        and disclosure < 0.5
+        and "disclose pay" not in summary_lower
+    ):
+        caveats.append(f"only {disclosure:.0%} of ads disclose pay, so the band is directional")
+    if (
+        0 < skill_coverage < 0.5
+        and "skill shares" not in summary_lower
+        and "usable evidence" not in summary_lower
+    ):
+        caveats.append(f"skill shares cover the {skill_coverage:.0%} of postings with usable evidence")
+    location_match = float(demand.get("location_match") or 0)
+    if location_match < 0.8 and "location" not in summary_lower:
+        caveats.append(
+            f"only {location_match:.0%} of postings name the target location, so demand is an upper bound"
+        )
+    if caveats and "caveat:" not in summary_lower:
+        summary = summary.rstrip() + " Caveat: " + "; ".join(caveats) + "."
+    summary = compact_money(summary, compensation.get("currency", ""))
+
     brief = MarketBrief(
-        role=request.role,
+        role=title_case_role(request.role),
         location=plan.location_query or request.location,
         country=plan.country,
         currency=compensation.get("currency", ""),
         period="year",
         as_of=as_of,
-        summary=analysis.get("summary", ""),
+        summary=summary,
         market_size_estimate=market_count,
         demand=demand,
         compensation=compensation,
         skills=stats.get("skills", []),
+        skill_coverage=stats.get("skill_coverage", 0.0),
         insights=analysis.get("insights", []),
         recommendations=analysis.get("recommendation", {}),
         hiring_outlook=analysis.get("outlook", {"verdict": "Competitive", "reason": "No analysis available."}),

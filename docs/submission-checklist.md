@@ -20,7 +20,7 @@ python -m venv .venv
 # source .venv/bin/activate && pip install -r requirements.txt  # macOS/Linux
 copy .env.example .env
 # add keys, then:
-python -m app.cli --role "Data Analyst" --location "Bangalore"
+python -m app.cli --role "Data Analyst" --location "London"
 ```
 
 ## Make the repo public

@@ -14,7 +14,7 @@ intake → assess_clarity ──(clear)─────────────�
                                               analyse_batches [Send] → merge → write_brief → END
 ```
 
-The graph has ten nodes and four routing points. The two required decisions are explicit conditional
+The graph has eleven nodes and three conditional edges. The two required decisions are explicit conditional
 edges, not `if` statements inside a mega-node: `assess_clarity → clarify | plan_search`, and
 `evaluate_results → prepare_batches | broaden`. Tool use is bounded too: `fetch` runs a model-driven
 `search_jobs` loop within a six-call budget, with a deterministic fallback. `analyse_batches` fans
@@ -35,10 +35,18 @@ with `Command(resume=answers)` on the same `thread_id`. The UI also puts the thr
 rebuilds the pending interrupt with `graph.get_state(config)` after a refresh. A vague answer gets one
 re-ask at most, then a documented assumption.
 
+## What it produced
+
+Two live runs are in `samples/`. **Data Analyst, London:** 57 relevant postings from 47 employers,
+median disclosed pay **£52k** (middle 50% £44k–£85k, n=25, 44% disclosure), with Power BI, SQL and
+Excel leading the skills. **Engineer, Texas:** the agent paused, asked which discipline and which part
+of Texas, then analysed 55 postings with a **$165k** median (n=17, 31% disclosure); because only 36%
+of postings named Austin, it labels demand an upper bound rather than a local count.
+
 ## Failure modes
 
-- **Adzuna snippets undercount skills.** I report description coverage and cap skills confidence when
-  coverage is low.
+- **Adzuna snippets undercount skills.** I report skill-evidence coverage and cap skills confidence
+  when coverage is low.
 - **Salaries are often predicted.** `salary_is_predicted` values are excluded from the median and
   reported separately; disclosure below 10% forces **Low** confidence.
 - **Postings measure demand, not supply.** The outlook is a demand-side heuristic, not a validated
@@ -56,5 +64,5 @@ re-ask at most, then a documented assumption.
 3. **A real skill taxonomy** (ESCO/O*NET) instead of the alias map.
 4. **Time-series demand/pay benchmarking** and a CSM feedback loop where edits become preferences.
 
-I deliberately chose a working, explainable ten-node graph with a real pause, real tool calls and
+I deliberately chose a working, explainable eleven-node graph with a real pause, real tool calls and
 traceable numbers over features I could not defend line by line.

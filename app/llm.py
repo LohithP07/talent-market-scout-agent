@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 from typing import Any, TypeVar
 
 from langchain.chat_models import init_chat_model
@@ -9,6 +10,12 @@ from pydantic import BaseModel
 from app.config import get_settings
 
 SchemaT = TypeVar("SchemaT", bound=BaseModel)
+
+_KEY_ENV = {
+    "openai": "OPENAI_API_KEY",
+    "anthropic": "ANTHROPIC_API_KEY",
+    "google_genai": "GOOGLE_API_KEY",
+}
 
 
 class LLMOutputError(RuntimeError):
@@ -22,10 +29,27 @@ def _provider() -> str:
     return provider
 
 
+def _export_provider_key() -> None:
+    """LangChain provider classes read the key from the process environment.
+
+    Pydantic Settings reads .env without mutating os.environ, so copy the key
+    across before constructing the model.
+    """
+    settings = get_settings()
+    env_name = _KEY_ENV.get(_provider())
+    if env_name and settings.llm_key:
+        os.environ[env_name] = settings.llm_key
+
+
 def get_llm(model: str | None = None, temperature: float = 0.0):
     settings = get_settings()
+    _export_provider_key()
     name = model or settings.llm_model
-    kwargs: dict = {"temperature": temperature}
+    kwargs: dict = {}
+    # Gemini 3.x flash-lite uses fixed sampling defaults and warns if a
+    # temperature is supplied; omit it for Google so demo output stays clean.
+    if _provider() != "google_genai":
+        kwargs["temperature"] = temperature
     if settings.llm_base_url and _provider() == "openai":
         kwargs["base_url"] = settings.llm_base_url
     return init_chat_model(

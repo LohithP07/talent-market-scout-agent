@@ -29,7 +29,7 @@ class Settings(BaseSettings):
     adzuna_app_key: str | None = None
 
     # Search policy
-    max_relevant_target: int = 30
+    max_relevant_target: int = 50
     max_search_attempts: int = 2
     max_postings: int = 300
     batch_size: int = 30

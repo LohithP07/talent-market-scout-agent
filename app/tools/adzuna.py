@@ -246,9 +246,32 @@ def search_jobs(
             title_only=title_only,
             distance_km=distance_km,
         )
+        effective_title_only = title_only
+        title_only_fallback = False
+        # Adzuna's title_only filter can return zero even when the market is
+        # large (observed in India). A zero-result title-only query is almost
+        # always a false negative, so retry once without the filter.
+        if title_only and not data.get("results"):
+            widened = client.search(
+                query=query,
+                country=country,
+                location=location,
+                page=page,
+                results_per_page=results_per_page,
+                max_days_old=max_days_old,
+                title_only=False,
+                distance_km=distance_km,
+            )
+            if widened.get("results"):
+                data = widened
+                effective_title_only = False
+                title_only_fallback = True
         postings = [normalize_posting(raw, country, query) for raw in data["results"]]
         return {
             **args_note,
+            "title_only": effective_title_only,
+            "title_only_requested": title_only,
+            "title_only_fallback": title_only_fallback,
             "count": data.get("count", 0),
             "returned": len(postings),
             "postings": postings,

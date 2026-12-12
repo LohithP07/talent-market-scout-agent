@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from app.analysis.skills import visible_skills
 from app.formatting import format_band, format_money
 
 
@@ -33,7 +34,7 @@ def render_brief(brief: dict) -> str:
     lines.append("| Metric | Value |")
     lines.append("|---|---:|")
     if brief.get("market_size_estimate"):
-        lines.append(f"| Matching ads reported by Adzuna | {brief['market_size_estimate']:,} |")
+        lines.append(f"| Ads reported for the primary query | {brief['market_size_estimate']:,} |")
     lines.append(f"| Postings fetched | {demand.get('fetched', 0):,} |")
     lines.append(f"| Relevant postings analysed | {demand.get('relevant', 0):,} |")
     lines.append(f"| Duplicates removed | {demand.get('duplicates_removed', 0):,} |")
@@ -45,7 +46,7 @@ def render_brief(brief: dict) -> str:
     lines.append("")
 
     if demand.get("top_employers"):
-        lines.append("**Top employers:** " + ", ".join(
+        lines.append("**Top employers/recruiters:** " + ", ".join(
             f"{item['employer']} ({item['count']})" for item in demand["top_employers"]
         ))
         lines.append("")
@@ -76,7 +77,7 @@ def render_brief(brief: dict) -> str:
         )
     lines.append("")
 
-    skills = [s for s in brief.get("skills", []) if s.get("category") != "soft"][:10]
+    skills = visible_skills(brief.get("skills", []), 10, brief.get("role", ""))
     if skills:
         lines.append("## Most requested skills")
         lines.append("")
@@ -85,6 +86,14 @@ def render_brief(brief: dict) -> str:
         for skill in skills:
             lines.append(f"| {skill['skill']} | {skill['count']} | {skill['share']:.0%} |")
         lines.append("")
+        coverage = brief.get("skill_coverage")
+        if coverage is not None:
+            lines.append(
+                f"Shares cover the {coverage:.0%} of analysed postings that yielded skill "
+                "evidence. Adzuna truncates descriptions, so missing text is not proof a "
+                "skill was absent."
+            )
+            lines.append("")
 
     if brief.get("insights"):
         lines.append("## Insights")

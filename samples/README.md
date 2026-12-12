@@ -20,6 +20,8 @@ produced it.
 
 ## Runs
 
-- `clear_data_analyst_bangalore/` — `Data Analyst, Bangalore`; should go straight through.
-- `ambiguous_engineer_texas/` — `Engineer, Texas`; should pause, ask which discipline and which part
-  of Texas, then resume on the same thread.
+- `clear_data_analyst_london/` — `Data Analyst, London`; no pause. 57 relevant postings from 47
+  employers; median disclosed pay £52k (middle 50% £44k–£85k, n=25, 44% disclosure).
+- `ambiguous_engineer_texas/` — `Engineer, Texas`; pauses to ask which discipline and which part of
+  Texas, then resumes on the same thread. 55 relevant postings; median disclosed pay $165k (n=17,
+  31% disclosure). Only 36% of postings name Austin, so the brief labels demand an upper bound.

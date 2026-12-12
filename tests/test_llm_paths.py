@@ -6,7 +6,8 @@ from app.analysis.stats import build_stats, compute_all
 from app.graph import build_graph
 from app.llm import LLMOutputError
 from app.nodes.analysis import _polish_analysis
-from app.schemas import BriefNarrative
+from app.nodes.search import plan_search
+from app.schemas import BriefNarrative, SearchPlan
 from app.state import make_initial_state
 from tests.fixtures import make_postings
 from tests.test_graph import FakeTool, _config, _patch_no_llm
@@ -14,7 +15,7 @@ from tests.test_graph import FakeTool, _config, _patch_no_llm
 
 def test_fetch_uses_model_tool_calls(monkeypatch):
     _patch_no_llm(monkeypatch)
-    fake = FakeTool(make_postings(40))
+    fake = FakeTool(make_postings(55))
     monkeypatch.setattr("app.nodes.search.search_jobs", fake)
 
     responses = [
@@ -49,7 +50,21 @@ def test_fetch_uses_model_tool_calls(monkeypatch):
 
     assert fake.calls[0]["query"] == "Data Analyst"
     assert result["brief"]["run_notes"]["api_calls"] == 1
-    assert result["brief"]["demand"]["relevant"] == 40
+    assert result["brief"]["demand"]["relevant"] == 55
+
+
+def test_plan_cannot_widen_clarified_location(monkeypatch):
+    plan = SearchPlan(
+        title_variants=["Software Engineer"],
+        country="us",
+        location_query="Texas",
+    )
+    monkeypatch.setattr("app.nodes.search.structured_call", lambda *args, **kwargs: plan)
+
+    state = make_initial_state({"role": "Software Engineer", "location": "Austin, Texas"})
+    result = plan_search(state)
+
+    assert result["plan"]["location_query"] == "Austin, Texas"
 
 
 class _FakeSettings:
@@ -98,3 +113,28 @@ def test_brief_narrative_accepts_only_computed_numbers(monkeypatch):
     assert errors2 == []
     assert polished2["summary"] == deterministic_summary
     assert "999" not in polished2["insights"][0]["statement"]
+
+    thin = BriefNarrative(
+        summary=good.summary,
+        outlook_reason="Competitive",
+        recommendation_rationale="Use it.",
+    )
+    stats3, analysis3 = _stats_and_analysis()
+    deterministic_reason = analysis3["outlook"]["reason"]
+    deterministic_rationale = analysis3["recommendation"]["rationale"]
+    monkeypatch.setattr("app.nodes.analysis.structured_call", lambda *a, **k: thin)
+    polished3, errors3 = _polish_analysis({}, stats3, analysis3)
+    assert errors3 == []
+    assert polished3["outlook"]["reason"] == deterministic_reason
+    assert polished3["recommendation"]["rationale"] == deterministic_rationale
+
+    tautology = BriefNarrative(
+        summary=good.summary,
+        outlook_reason="The hiring outlook verdict is Competitive.",
+    )
+    stats4, analysis4 = _stats_and_analysis()
+    deterministic_reason4 = analysis4["outlook"]["reason"]
+    monkeypatch.setattr("app.nodes.analysis.structured_call", lambda *a, **k: tautology)
+    polished4, errors4 = _polish_analysis({}, stats4, analysis4)
+    assert errors4 == []
+    assert polished4["outlook"]["reason"] == deterministic_reason4

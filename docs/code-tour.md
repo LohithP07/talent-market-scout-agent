@@ -28,8 +28,8 @@ def clarify(state):
 > re-runs the node on resume, no side effect is repeated and the questions cannot change."
 
 Show `assess_clarity` deterministic checks above the LLM call:
-> "Rules handle missing role/location/country; the model only handles semantic ambiguity. This avoids
-> over-asking."
+> "Rules handle missing role/location/country; the model only handles semantic ambiguity, and Python
+> discards non-material questions such as seniority or tech stack, so they cannot trigger a pause."
 
 ## 3. `app/nodes/search.py` — the tool loop
 
@@ -73,7 +73,7 @@ elif structured:
 ```
 
 > "Adzuna fills salary fields with predictions. Disclosure means `salary_is_predicted == 0`; predicted
-> values are excluded from the median. That is why the brief can say 'only 19% disclose pay'."
+> values are excluded from the median. That is why the brief can say 'only 32% disclose pay'."
 
 ## 6. `app/ui.py` — refresh-safe pause
 
@@ -107,8 +107,8 @@ print(snap.tasks[0].interrupts[0].value)
 
 | Request | Where |
 |---|---|
-| Ask about seniority too | `app/nodes/intake.py`, add a `Question` in `assess_clarity` |
-| Change "enough" to 50 | `.env` `MAX_RELEVANT_TARGET=50` or `SearchPlan.target_postings` |
+| Ask about work mode too | `app/nodes/intake.py`, add a material `Question` in `assess_clarity` |
+| Change "enough" to 100 | `.env` `MAX_RELEVANT_TARGET=100` |
 | Add a skill alias | `app/analysis/skills.py`, `SKILL_ALIASES` |
 | Change retry cap | `.env` `MAX_SEARCH_ATTEMPTS` |
 | Add a third pause | `app/nodes/search.py`, `interrupt()` in `plan_search` or a new node |

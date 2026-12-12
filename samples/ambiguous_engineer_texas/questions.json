@@ -1,0 +1,19 @@
+{
+  "rounds": 1,
+  "questions": [
+    {
+      "field": "role",
+      "question": "Which kind of engineer is this?",
+      "answer": "Software engineer"
+    },
+    {
+      "field": "location_scope",
+      "question": "How broad should the Texas search be?",
+      "answer": "Austin metro"
+    }
+  ],
+  "assumptions": [
+    "Seniority was not specified; assumed mid-level.",
+    "Currency was inferred from the target country."
+  ]
+}

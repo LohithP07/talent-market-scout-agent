@@ -204,6 +204,7 @@ class MarketBrief(_Model):
     demand: DemandStats
     compensation: CompensationStats
     skills: list[SkillStat] = Field(default_factory=list)
+    skill_coverage: float = 0.0
     insights: list[Insight] = Field(default_factory=list)
     recommendations: Recommendation
     hiring_outlook: HiringOutlook
@@ -213,10 +214,11 @@ class MarketBrief(_Model):
 
 class AnalysisStats(_Model):
     as_of: str
+    role: str = ""
     demand: DemandStats
     compensation: CompensationStats
     skills: list[SkillStat] = Field(default_factory=list)
-    description_coverage: float = 0.0
+    skill_coverage: float = 0.0
     truncated: bool = False
     notes: list[str] = Field(default_factory=list)
     evidence_ids: list[str] = Field(default_factory=list)

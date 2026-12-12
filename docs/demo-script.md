@@ -4,7 +4,7 @@ Record at 1080p with the CLI and the graph file open. Keep it under 3:00.
 
 ## 0:00–0:15 — Problem
 
-> "A CSM gets 'Data Analyst, Bangalore' and has to answer three questions by hand: how many jobs,
+> "A CSM gets 'Data Analyst, London' and has to answer three questions by hand: how many jobs,
 > what should we pay, and which skills should the ad lead with. This agent answers them with real
 > Adzuna postings and a traceable evidence trail."
 
@@ -12,7 +12,7 @@ Record at 1080p with the CLI and the graph file open. Keep it under 3:00.
 
 Show `app/graph.py` and the README diagram.
 
-- Ten nodes, four routing points.
+- Eleven nodes, three conditional edges.
 - The two required decisions are explicit conditional edges: `route_clarity` and `route_results`.
 - State is a JSON-serializable `TypedDict`; Pydantic at every boundary.
 
@@ -43,7 +43,7 @@ Open `samples/.../brief.md` and `brief.json`.
 
 ## 2:10–2:35 — Tradeoffs and failures
 
-- Adzuna descriptions are snippets → skills undercount; I report description coverage.
+- Adzuna descriptions are snippets → skills undercount; I report skill-evidence coverage.
 - Postings measure demand, not supply → the outlook is a heuristic, not time-to-fill.
 - Dedupe is heuristic; counts are reported.
 - `MemorySaver` is demo-grade; production needs a durable checkpointer.

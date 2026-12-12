@@ -12,6 +12,7 @@ from app.location import SUPPORTED_COUNTRIES, resolve_country
 from app.nodes.common import error, is_no_llm_error, plan_of, request_of
 from app.prompts import FETCH_SYSTEM, PLAN_SYSTEM, fetch_user, plan_user
 from app.schemas import SearchPlan
+from app.text import title_case_role
 from app.tools.adzuna import search_jobs
 
 _VARIANT_HINTS = [
@@ -34,8 +35,27 @@ _VARIANT_HINTS = [
 
 _EXCLUDE_HINTS = [
     ("software", ["civil", "mechanical", "electrical", "structural", "chemical", "industrial"]),
-    ("data", ["data engineer", "software engineer", "sales engineer"]),
+    ("data analyst", ["data engineer", "software engineer", "data scientist", "data protection", "data privacy", "data governance", "market data", "policy analyst"]),
+    ("business analyst", ["data engineer", "software engineer", "data scientist"]),
+    ("data scientist", ["data engineer", "software engineer"]),
 ]
+
+
+def _adjacent_role_excludes(role: str) -> list[str]:
+    """Roles that share a word with the target but are a different job family.
+
+    Adzuna titles such as "Analyst, Market Data" or "Data Protection Analyst"
+    match "data" + "analyst" but are not analytics roles. Excluding them keeps
+    the salary band and skill counts about the requested job.
+    """
+    lower = (role or "").lower()
+    if "data analyst" in lower or "business intelligence" in lower or "analytics" in lower:
+        return [
+            "data engineer", "software engineer", "data scientist",
+            "data protection", "data privacy", "data governance",
+            "market data", "policy analyst",
+        ]
+    return []
 
 
 def _fallback_variants(role: str) -> list[str]:
@@ -96,15 +116,29 @@ def plan_search(state: dict) -> dict:
     resolved = resolve_country(request.location, request.country)
     if not plan.country or plan.country.lower() not in SUPPORTED_COUNTRIES:
         plan.country = (resolved or request.country or "").lower()
-    if not plan.location_query:
+    # The clarified request owns the location. The planner may suggest a query
+    # string, but it must not widen "Austin metro" back to "Texas" or move the
+    # market after the user has answered.
+    if request.location:
+        plan.location_query = request.location
+    elif not plan.location_query:
         plan.location_query = request.location
     if not plan.title_variants:
         plan.title_variants = _fallback_variants(request.role)
     if not plan.relevance_terms:
         plan.relevance_terms = [t for t in request.role.lower().split() if len(t) > 2]
-    plan.title_variants = [v.strip() for v in plan.title_variants if v and v.strip()][:6]
+    plan.title_variants = [title_case_role(v) for v in plan.title_variants if v and v.strip()][:6]
+    plan.title_variants = [
+        title_case_role(request.role) if v.lower() == (request.role or "").lower() else v
+        for v in plan.title_variants
+    ]
+    plan.exclude_terms = list(
+        dict.fromkeys([*(plan.exclude_terms or []), *_adjacent_role_excludes(request.role)])
+    )
     plan.max_days_old = max(1, min(365, int(plan.max_days_old or 30)))
-    plan.target_postings = max(5, min(200, int(plan.target_postings or 30)))
+    # The evidence target is a product policy, not a model choice. Keep the
+    # configured value so sample runs and demos are comparable.
+    plan.target_postings = max(5, min(200, get_settings().max_relevant_target))
     plan.country = (plan.country or "").lower()
     result: dict = {"plan": plan.model_dump()}
     if errors:
@@ -162,6 +196,7 @@ def _invoke_tool(args: dict, plan: SearchPlan) -> tuple[dict, dict]:
                 "count": result.get("count", 0),
                 "returned": result.get("returned", 0),
                 "cached": result.get("cached", False),
+                "title_only_fallback": result.get("title_only_fallback", False),
                 "error": result.get("error"),
             }
         )

@@ -42,7 +42,7 @@ def _config(thread: str) -> dict:
 
 def test_clear_request_skips_pause(monkeypatch):
     _patch_no_llm(monkeypatch)
-    fake = FakeTool(make_postings(40))
+    fake = FakeTool(make_postings(55))
     monkeypatch.setattr("app.nodes.search.search_jobs", fake)
 
     graph = build_graph()
@@ -52,17 +52,17 @@ def test_clear_request_skips_pause(monkeypatch):
     )
 
     assert "__interrupt__" not in result
-    assert result["brief"]["demand"]["relevant"] == 40
+    assert result["brief"]["demand"]["relevant"] == 55
     assert result["brief"]["run_notes"]["retries_used"] == 0
     assert result["brief"]["run_notes"]["questions"] == []
-    assert result["brief"]["compensation"]["n_disclosed"] == 40
+    assert result["brief"]["compensation"]["n_disclosed"] == 55
 
 
 def test_ambiguous_request_pauses_and_resumes(monkeypatch):
     _patch_no_llm(monkeypatch)
     fake = FakeTool(
         make_postings(
-            40,
+            55,
             title="Software Engineer",
             location="Austin, Texas",
             currency="USD",
@@ -90,7 +90,7 @@ def test_ambiguous_request_pauses_and_resumes(monkeypatch):
     )
     assert resumed["brief"]["location"] == "Austin, Texas"
     assert len(resumed["brief"]["run_notes"]["questions"]) == 2
-    assert resumed["brief"]["demand"]["relevant"] == 40
+    assert resumed["brief"]["demand"]["relevant"] == 55
 
 
 def test_retry_cap_is_two_then_continues(monkeypatch):

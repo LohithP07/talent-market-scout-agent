@@ -89,7 +89,7 @@ def _save_run(result: dict, out_dir: Path) -> dict:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Talent Market Scout Agent")
-    parser.add_argument("--request", help="Free-text hiring request, e.g. 'Data Analyst, Bangalore'")
+    parser.add_argument("--request", help="Free-text hiring request, e.g. 'Data Analyst, London'")
     parser.add_argument("--role", default="")
     parser.add_argument("--location", default="")
     parser.add_argument("--seniority", default=None)

@@ -1,0 +1,42 @@
+{
+  "questions": [],
+  "assumptions": [
+    "Structured Adzuna salaries are treated as annual values; values below 500 are treated as hourly and annualised at 2,080 hours/year.",
+    "Salaries parsed from descriptions are annualised (hourly x 2,080, monthly x 12, weekly x 52).",
+    "Predicted salaries are excluded from the median and reported separately.",
+    "Only 28% of postings yielded skill evidence; Adzuna truncates descriptions, so skill shares cover those postings only.",
+    "Seniority was not specified; assumed mid-level."
+  ],
+  "postings_fetched": 281,
+  "duplicates_removed": 106,
+  "postings_analysed": 57,
+  "retries_used": 1,
+  "broadening": [
+    {
+      "attempt": 1,
+      "title_variants": [
+        "Data Analyst",
+        "Junior Data Analyst",
+        "BI Analyst",
+        "Business Intelligence Analyst",
+        "Analytics Associate",
+        "Business Data Analyst",
+        "Analytics Analyst",
+        "Reporting Analyst"
+      ],
+      "title_only": false,
+      "max_days_old": 30,
+      "distance_km": 50,
+      "reason": "Too few relevant postings; broadening title matching and location radius."
+    }
+  ],
+  "errors": [],
+  "api_calls": 10,
+  "cache_hits": 9,
+  "model": "gemini-3.5-flash-lite",
+  "fallback_model": "gemini-3.1-flash-lite",
+  "prompt_version": "2026-12-12.1",
+  "data_source": "Adzuna API",
+  "generated_at": "2026-12-12T07:34:35.802294+00:00",
+  "duration_seconds": 26.54
+}

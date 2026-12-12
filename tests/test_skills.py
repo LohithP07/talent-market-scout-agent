@@ -1,6 +1,12 @@
 from __future__ import annotations
 
-from app.analysis.skills import canonicalize_skills, count_skills, extract_skills, top_technical
+from app.analysis.skills import (
+    canonicalize_skills,
+    count_skills,
+    extract_skills,
+    top_technical,
+    visible_skills,
+)
 
 
 def test_alias_merging():
@@ -43,3 +49,24 @@ def test_top_technical_excludes_soft_skills():
         {"skill": "Python", "count": 7, "share": 0.35, "category": "technical"},
     ]
     assert top_technical(stats, 2) == ["SQL", "Python"]
+
+
+def test_visible_skills_drops_off_domain_terms_when_technical_exists():
+    stats = [
+        {"skill": "Sales", "count": 9, "share": 0.3, "category": "domain"},
+        {"skill": "SQL", "count": 6, "share": 0.2, "category": "technical"},
+    ]
+    assert [s["skill"] for s in visible_skills(stats)] == ["SQL"]
+
+
+def test_visible_skills_keeps_domain_terms_for_domain_roles():
+    stats = [
+        {"skill": "Nursing", "count": 9, "share": 0.3, "category": "domain"},
+        {"skill": "Patient Care", "count": 6, "share": 0.2, "category": "domain"},
+        {"skill": "Excel", "count": 5, "share": 0.17, "category": "technical"},
+        {"skill": "Communication", "count": 5, "share": 0.17, "category": "soft"},
+    ]
+    visible = [s["skill"] for s in visible_skills(stats, role="Registered Nurse")]
+    assert visible[0] == "Nursing"
+    assert "Patient Care" in visible
+    assert "Communication" not in visible
