@@ -1,9 +1,18 @@
 [theme]
-primaryColor = "#0F766E"
+base = "light"
+primaryColor = "#1F6B4F"
+backgroundColor = "#F4F7F5"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#14231D"
+borderColor = "#DDE5E1"
+linkColor = "#1F6B4F"
+baseRadius = "10px"
+buttonRadius = "9px"
+font = "Manrope:https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+
+[theme.sidebar]
 backgroundColor = "#FFFFFF"
-secondaryBackgroundColor = "#F1F5F9"
-textColor = "#0F172A"
-font = "sans serif"
+borderColor = "#DDE5E1"
 
 [server]
 headless = true
