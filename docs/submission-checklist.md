@@ -1,12 +1,13 @@
 # Submission checklist
 
-## Verified (12 Dec, 13:30)
+## Verified (12 Dec, 18:55)
 
 - [x] Public repo: <https://github.com/LohithP07/talent-market-scout-agent>
 - [x] `.env` is not tracked; only `.env.example` is committed.
 - [x] No assessment PDF in the repo; `*.pdf` is ignored.
 - [x] No real keys in the working tree (`git grep` only finds placeholders).
-- [x] `pytest -q` passes in a clean clone: **64 tests**.
+- [x] `pytest -q` passes in a clean clone: **69 tests**.
+- [x] `fix(intake)` location-scope fix and retired Nemotron ID committed; CI green at `00ea47d`.
 - [x] `python -m scripts.check_setup` returns `error=None`.
 - [x] Both sample folders exist and are committed:
   - `samples/clear_data_analyst_london/`
